@@ -309,7 +309,7 @@ function pintarOpc(){
     ${opcionesHTML(p)}
     <div class="opc-pie"><span class="precio">${mxn(h.precio)}</span>
       <button class="cta" data-opc-add="${id}">${pedido[id] ? "Agregar otra" : "Agregar a mi pedido"}</button></div>
-    ${pedido[id] ? `<p class="opc-ya">Llevas ${pedido[id]} de ${h.o.join(" · ").toLowerCase()}. Puedes elegir otra opción y agregarla también.</p>` : `<p class="opc-ya">Puedes agregar varias ${({Color:"colores",Figura:"figuras",Piezas:"opciones"})[p.opciones.at(-1)[0]] || "opciones"}: cada una va por separado en tu pedido.</p>`}`;
+    ${pedido[id] ? `<p class="opc-ya">Llevas ${pedido[id]} de ${h.o.join(" · ").toLowerCase()}. Puedes elegir otra opción y agregarla también.</p>` : `<p class="opc-ya">${({Color:"Puedes agregar varios colores: cada uno va por separado en tu pedido.",Figura:"Puedes agregar varias figuras: cada una va por separado en tu pedido."})[p.opciones.at(-1)[0]] || "Puedes agregar varias opciones: cada una va por separado en tu pedido."}</p>`}`;
 }
 /* Foto en la ventana de opciones: la de la opción elegida; si esa opción no tiene foto, la del producto con una nota */
 function fotoOpc(p, h){
