@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261129k">
+<link rel="stylesheet" href="css/estilos.css?v=20261129l">
 </head>
 <body>
 
@@ -75,15 +75,16 @@
   </div>
 </footer>
 
-<script src="js/comun.js?v=20261129k"></script>
+<script src="js/comun.js?v=20261129l"></script>
 
 <script>
 const ICONOS = {
   "Navidad": '<path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>',
+  "Año Nuevo": '<path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>',
   "Calma y jardín": '<path d="M12 20c-4 0-7-3-7-7 3 0 5 1 7 4 2-3 4-4 7-4 0 4-3 7-7 7z"/><path d="M12 17c-1.5-3-1.5-7 0-11 1.5 4 1.5 8 0 11z"/>',
   "Deseos": '<path d="M7 21V11M12 21V9M17 21V11"/><path d="M7 8c1 1 1 2 0 2s-1-1 0-2zM12 6c1 1 1 2 0 2s-1-1 0-2zM17 8c1 1 1 2 0 2s-1-1 0-2z"/>'
 };
-const TEXTOS = { "Navidad": "Para el árbol, la mesa o un regalito.", "Calma y jardín": "Para tu rincón tranquilo.", "Deseos": "" };
+const TEXTOS = { "Navidad": "Para el árbol, la mesa o un regalito.", "Año Nuevo": "Para recibir el año con abundancia.", "Calma y jardín": "Para tu rincón tranquilo.", "Deseos": "" };
 let pedido = {};
 try { pedido = JSON.parse(localStorage.getItem("pedido") || "{}"); } catch(e) {}
 Object.keys(pedido).forEach(id => { if (id.startsWith("m-") && !MODELOS.some(m => m.id === id)) delete pedido[id]; });

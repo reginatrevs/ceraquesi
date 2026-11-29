@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261129k">
+<link rel="stylesheet" href="css/estilos.css?v=20261129l">
 </head>
 <body>
 
@@ -64,7 +64,7 @@
   <section class="catalogo" id="catalogo">
     <div class="wrap">
       <div class="cat-head">
-        <div class="cat-tit"><h2>Sets de velas</h2><p class="cat-sub">Listas para regalar: en base de madera, bandeja, vaso, plato o cajita.</p></div>
+        <div class="cat-tit"><h2>Sets de velas</h2><p class="cat-sub" id="cat-sub">Listas para regalar: en base de madera, bandeja, vaso, plato o cajita.</p></div>
         <div class="filtros" role="group" aria-label="Filtrar catálogo" id="filtros"></div>
         <div class="vista" role="group" aria-label="Cómo ver el catálogo">
           <button type="button" data-vista="2" aria-pressed="true" aria-label="Dos por fila"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg></button>
@@ -179,7 +179,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/comun.js?v=20261129k"></script>
+<script src="js/comun.js?v=20261129l"></script>
 <script>
 /* nombre: el nombre bonito.  desc: lo que lleva (también le llega así a tu mamá en el correo).  max: piezas disponibles (si hay límite). */
 const PRODUCTOS = [
@@ -199,7 +199,7 @@ const PRODUCTOS = [
   {id:"plato-buda", nombre:"Zen", precio:310, cat:"Platos", desc:"Vela en plato de 4 pabilos con un Buda y tres suculentas de cera."},
   {id:"base-copito", nombre:"Copito", precio:105, cat:"Bases", nav:true, fotos:["img/base-copito.jpg","img/base-copito-2.jpg"], desc:"Vela de copo de nieve sobre base de madera de pino."},
   {id:"base-pinita", nombre:"Piñita", precio:115, cat:"Bases", nav:true, desc:"Vela de piña navideña sobre base de madera de pino."},
-  {id:"detallito-borreguito", nombre:"Detallito Borreguito", precio:120, cat:"Detallitos", desc:"Vela de borreguito en bolsita de regalo con ventana y moño."},
+  {id:"detallito-borreguito", nombre:"Detallito Borreguito", precio:120, cat:"Detallitos", an:true, desc:"Vela de borreguito en bolsita de regalo con ventana y moño."},
   {id:"detallito-reno", oculto:true, nombre:"Detallito Reno", precio:105, cat:"Detallitos", nav:true, foto:false, desc:"Vela de reno 2D lista para regalar."},
   {id:"detallito-copito", nombre:"Detallito Copito", precio:105, cat:"Detallitos", nav:true, fotos:["img/detallito-copito.jpg","img/detallito-copito-2.jpg"], desc:"Vela de copo de nieve en cajita navideña con moño."},
   {id:"detallito-figura", nombre:"Detallito figura 2D", precio:80, cat:"Detallitos", ejemplo:true, nota:"Foto de ejemplo con la figura de pino: tu detallito llevará la figura que elegiste.", desc:"Una vela de figura 2D en cajita navideña con ventana.", opciones:[["Figura",["Pino","Galleta de jengibre","Reno"]]]},
@@ -209,24 +209,24 @@ const PRODUCTOS = [
   {id:"detallito-box-trio", oculto:true, nombre:"Box Trío navideño", precio:180, cat:"Detallitos", nav:true, foto:false, desc:"Cajita con tres velas navideñas."},
   {id:"postal-2d", oculto:true, nombre:"Postal 2D", precio:70, cat:"Postales", nav:true, foto:false, desc:"Postal con una vela de figura 2D."},
   {id:"postal-deseos", oculto:true, nombre:"Postal Deseos", precio:40, cat:"Postales", foto:false, desc:"Postal con velitas de deseos."},
-  {id:"caja-deseos-5p", oculto:true, nombre:"Caja de deseos · 5 piezas", precio:100, cat:"Deseos", foto:false, desc:"5 velitas de deseos en caja de regalo con listón, papel china decorado y sticker.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
-  {id:"caja-deseos-5-blanco", de:"caja-deseos-5p", o:["Blanco"], nombre:"Caja de deseos · 5 piezas, blanco", precio:100, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (blanco), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-5p", nav:true, an:true, img:"img/deseos/5-multicolor.jpg", nombre:"Caja de deseos · 5 piezas", precio:100, cat:"Deseos", desc:"5 velitas con palabras (Unión, Salud, Fe, Gratitud y Viajes) en caja de regalo con listón, papel china decorado y sticker.", nota:"Foto de referencia de las velitas: las tuyas serán del color que elegiste. Se entregan en caja de regalo.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
+  {id:"caja-deseos-5-blanco", img:"img/deseos/5-blanco.jpg", de:"caja-deseos-5p", o:["Blanco"], nombre:"Caja de deseos · 5 piezas, blanco", precio:100, cat:"Deseos", desc:"Caja con 5 velitas de deseos (blanco), listón, papel china decorado y sticker."},
   {id:"caja-deseos-5-rosa", de:"caja-deseos-5p", o:["Rosa"], nombre:"Caja de deseos · 5 piezas, rosa", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (rosa), listón, papel china decorado y sticker."},
   {id:"caja-deseos-5-rojo", de:"caja-deseos-5p", o:["Rojo"], nombre:"Caja de deseos · 5 piezas, rojo", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (rojo), listón, papel china decorado y sticker."},
   {id:"caja-deseos-5-verde", de:"caja-deseos-5p", o:["Verde"], nombre:"Caja de deseos · 5 piezas, verde", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (verde), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-5-multicolor", de:"caja-deseos-5p", o:["Multicolor"], nombre:"Caja de deseos · 5 piezas, multicolor", precio:140, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-10p", oculto:true, nombre:"Caja de deseos · 10 piezas", precio:160, cat:"Deseos", foto:false, desc:"10 velitas de deseos en caja de regalo con listón, papel china decorado y sticker.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
-  {id:"caja-deseos-10-blanco", de:"caja-deseos-10p", o:["Blanco"], nombre:"Caja de deseos · 10 piezas, blanco", precio:160, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (blanco), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-5-multicolor", img:"img/deseos/5-multicolor.jpg", de:"caja-deseos-5p", o:["Multicolor"], nombre:"Caja de deseos · 5 piezas, multicolor", precio:140, cat:"Deseos", desc:"Caja con 5 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-10p", nav:true, an:true, img:"img/deseos/10-multicolor.jpg", nombre:"Caja de deseos · 10 piezas", precio:160, cat:"Deseos", desc:"10 velitas con palabras (dos de Unión, Salud, Fe, Gratitud y Viajes) en caja de regalo con listón, papel china decorado y sticker.", nota:"Foto de referencia de las velitas: las tuyas serán del color que elegiste. Se entregan en caja de regalo.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
+  {id:"caja-deseos-10-blanco", img:"img/deseos/10-blanco.jpg", de:"caja-deseos-10p", o:["Blanco"], nombre:"Caja de deseos · 10 piezas, blanco", precio:160, cat:"Deseos", desc:"Caja con 10 velitas de deseos (blanco), listón, papel china decorado y sticker."},
   {id:"caja-deseos-10-rosa", de:"caja-deseos-10p", o:["Rosa"], nombre:"Caja de deseos · 10 piezas, rosa", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (rosa), listón, papel china decorado y sticker."},
   {id:"caja-deseos-10-rojo", de:"caja-deseos-10p", o:["Rojo"], nombre:"Caja de deseos · 10 piezas, rojo", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (rojo), listón, papel china decorado y sticker."},
   {id:"caja-deseos-10-verde", de:"caja-deseos-10p", o:["Verde"], nombre:"Caja de deseos · 10 piezas, verde", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (verde), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-10-multicolor", de:"caja-deseos-10p", o:["Multicolor"], nombre:"Caja de deseos · 10 piezas, multicolor", precio:200, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
-  {id:"set-deseos", oculto:true, nombre:"Set de deseos · 10 piezas", precio:50, cat:"Deseos", foto:false, desc:"Solo las velitas, sin caja: 10 piezas.", etiqueta:"Sin caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
-  {id:"set-deseos-blanco", de:"set-deseos", o:["Blanco"], nombre:"Set de deseos · 10 piezas, blanco", precio:50, cat:"Deseos", foto:false, desc:"10 velitas de deseos (blanco), sin caja."},
+  {id:"caja-deseos-10-multicolor", img:"img/deseos/10-multicolor.jpg", de:"caja-deseos-10p", o:["Multicolor"], nombre:"Caja de deseos · 10 piezas, multicolor", precio:200, cat:"Deseos", desc:"Caja con 10 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
+  {id:"set-deseos", nav:true, an:true, img:"img/deseos/10-multicolor.jpg", nombre:"Set de deseos · 10 piezas", precio:50, cat:"Deseos", desc:"10 velitas con palabras (dos de Unión, Salud, Fe, Gratitud y Viajes), sin caja: envueltas en papel china con cordón.", nota:"Foto de referencia de las velitas: las tuyas serán del color que elegiste. Se entregan envueltas en papel china con cordón.", etiqueta:"Sin caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
+  {id:"set-deseos-blanco", img:"img/deseos/10-blanco.jpg", de:"set-deseos", o:["Blanco"], nombre:"Set de deseos · 10 piezas, blanco", precio:50, cat:"Deseos", desc:"10 velitas de deseos (blanco), sin caja."},
   {id:"set-deseos-rosa", de:"set-deseos", o:["Rosa"], nombre:"Set de deseos · 10 piezas, rosa", precio:60, cat:"Deseos", foto:false, desc:"10 velitas de deseos (rosa), sin caja."},
   {id:"set-deseos-rojo", de:"set-deseos", o:["Rojo"], nombre:"Set de deseos · 10 piezas, rojo", precio:60, cat:"Deseos", foto:false, desc:"10 velitas de deseos (rojo), sin caja."},
   {id:"set-deseos-verde", de:"set-deseos", o:["Verde"], nombre:"Set de deseos · 10 piezas, verde", precio:60, cat:"Deseos", foto:false, desc:"10 velitas de deseos (verde), sin caja."},
-  {id:"set-deseos-multicolor", de:"set-deseos", o:["Multicolor"], nombre:"Set de deseos · 10 piezas, multicolor", precio:65, cat:"Deseos", foto:false, desc:"10 velitas de deseos (multicolor), sin caja."},
+  {id:"set-deseos-multicolor", img:"img/deseos/10-multicolor.jpg", de:"set-deseos", o:["Multicolor"], nombre:"Set de deseos · 10 piezas, multicolor", precio:65, cat:"Deseos", desc:"10 velitas de deseos (multicolor), sin caja."},
   {id:"corona", nombre:"Adviento", precio:550, cat:"Coronas", nav:true, max:1, desc:"Corona de Adviento con cuatro velas de ángel: tres moradas y una rosa."}
 ];
 
@@ -272,19 +272,24 @@ function pintarAcciones(){
 function pintarContador(){ $("#contador").textContent = totalPiezas(); }
 
 /* ----- Catálogo ----- */
-const filtros = ["Todo","Navidad","Bases","Bandejas","Vasos","Platos","Detallitos","Deseos","Postales","Coronas"];
+const SUBS = {
+  Todo: "Listas para regalar: en base de madera, bandeja, vaso, plato o cajita.",
+  Navidad: "Para regalar, decorar la mesa y encender en las noches de diciembre.",
+  "Año Nuevo": "Para recibir el año con abundancia, buenos deseos y nuevos comienzos."
+};
+const filtros = ["Todo","Navidad","Año Nuevo","Bases","Bandejas","Vasos","Platos","Detallitos","Deseos","Postales","Coronas"];
 let filtro = "Todo";
 function pintarFiltros(){
-  const conProductos = f => f==="Todo" || PRODUCTOS.some(p => p.cat!=="Modelo" && !p.de && !p.oculto && (f==="Navidad" ? p.nav : p.cat===f));
+  const conProductos = f => f==="Todo" || PRODUCTOS.some(p => p.cat!=="Modelo" && !p.de && !p.oculto && (f==="Navidad" ? p.nav : f==="Año Nuevo" ? p.an : p.cat===f));
   $("#filtros").innerHTML = filtros.filter(conProductos).map(f => `<button aria-pressed="${f===filtro}" data-f="${f}">${f}</button>`).join("");
 }
 function pintarGrid(){
   const visible = p => p.cat!=="Modelo" && !p.de && !p.oculto;
   const orden = c => { const i = filtros.indexOf(c); return i < 0 ? 99 : i; };
-  const lista = PRODUCTOS.filter(p => visible(p) && (filtro==="Todo" || (filtro==="Navidad" ? p.nav : p.cat===filtro))).sort((a,b) => orden(a.cat) - orden(b.cat));
+  const lista = PRODUCTOS.filter(p => visible(p) && (filtro==="Todo" || (filtro==="Navidad" ? p.nav : filtro==="Año Nuevo" ? p.an : p.cat===filtro))).sort((a,b) => orden(a.cat) - orden(b.cat));
   $("#grid").innerHTML = lista.map(p => `
     <article class="prod">
-      <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : (p.fotos ? `<img src="${p.fotos[0]}" alt="${p.nombre}" loading="lazy"><img class="f2" src="${p.fotos[1]}" alt="${p.nombre}, otra vista" loading="lazy"><button type="button" class="ver-otra" aria-label="Ver otra foto de ${p.nombre}"></button><span class="puntos" aria-hidden="true"><i></i><i></i></span>` : `<img src="${p.img || `img/${p.id}.jpg`}" alt="${p.nombre}" loading="lazy">`)}${p.ejemplo ? `<span class="tag">Foto de ejemplo</span>` : p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav ? '<span class="tag">Navidad</span>' : ""}</div>
+      <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : (p.fotos ? `<img src="${p.fotos[0]}" alt="${p.nombre}" loading="lazy"><img class="f2" src="${p.fotos[1]}" alt="${p.nombre}, otra vista" loading="lazy"><button type="button" class="ver-otra" aria-label="Ver otra foto de ${p.nombre}"></button><span class="puntos" aria-hidden="true"><i></i><i></i></span>` : `<img src="${p.img || `img/${p.id}.jpg`}" alt="${p.nombre}" loading="lazy">`)}${p.ejemplo ? `<span class="tag">Foto de ejemplo</span>` : p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav && p.an ? '<span class="tag">Navidad y Año Nuevo</span>' : p.an ? '<span class="tag">Año Nuevo</span>' : p.nav ? '<span class="tag">Navidad</span>' : p.an ? '<span class="tag">Año Nuevo</span>' : ""}</div>
       <h3>${p.nombre}</h3>
       <p class="desc">${p.desc}</p>
       <div class="pie">${p.opciones
@@ -338,6 +343,7 @@ document.addEventListener("click", e => {
 $("#filtros").addEventListener("click", e => {
   const b = e.target.closest("[data-f]"); if(!b) return;
   filtro = b.dataset.f; pintarFiltros(); pintarGrid();
+  $("#cat-sub").textContent = SUBS[filtro] || SUBS.Todo;
 });
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-add]"); if(!b) return;
