@@ -531,3 +531,4 @@ body.opc-on .opc{transform:translate(-50%,-50%);opacity:1;visibility:visible}
 .opc-foto figcaption{font:12px/1.5 var(--mono);color:var(--suave);margin-top:8px}
 .tarjeta h3{min-height:0}
 .tarjeta .precio{margin-top:auto}
+.tarjeta .t-img.foto img{width:100%;height:100%;object-fit:cover}

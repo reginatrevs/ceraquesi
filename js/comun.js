@@ -18,7 +18,7 @@ const MODELOS = [
   {grupo:"Navidad", id:"m-angel", nombre:"Ángel", precio:70},
   {grupo:"Navidad", id:"m-arbol-3d", nombre:"Árbol 3D", precio:80},
   {grupo:"Navidad", id:"m-arbol-jengibre-2d", nombre:"Árbol y jengibre 2D", precio:50},
-  {grupo:"Navidad", id:"m-cirio", nombre:"Cirio navideño", precio:110},
+  {grupo:"Navidad", id:"m-cirio", nombre:"Cirio navideño", precio:110, foto:"jpg"},
   {grupo:"Navidad", id:"m-nochebuena", nombre:"Nochebuena", precio:20},
   {grupo:"Navidad", id:"m-pina", nombre:"Piña navideña", precio:80},
   {grupo:"Navidad", id:"m-reno-3d", nombre:"Reno 3D", precio:110},

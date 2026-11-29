@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261129i">
+<link rel="stylesheet" href="css/estilos.css?v=20261129j">
 </head>
 <body>
 
@@ -179,7 +179,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/comun.js?v=20261129i"></script>
+<script src="js/comun.js?v=20261129j"></script>
 <script>
 /* nombre: el nombre bonito.  desc: lo que lleva (también le llega así a tu mamá en el correo).  max: piezas disponibles (si hay límite). */
 const PRODUCTOS = [
@@ -197,13 +197,13 @@ const PRODUCTOS = [
   {id:"plato-reno", nombre:"Plato Reno", precio:350, cat:"Platos", nav:true, desc:"Vela en plato de 4 pabilos con un renito y toppings navideños."},
   {id:"plato-fatima", nombre:"Jardín", precio:310, cat:"Platos", desc:"Vela en plato de 4 pabilos con mano de Fátima y tres suculentas de cera."},
   {id:"plato-buda", nombre:"Zen", precio:310, cat:"Platos", desc:"Vela en plato de 4 pabilos con un Buda y tres suculentas de cera."},
-  {id:"base-copito", nombre:"Copito", precio:105, cat:"Bases", nav:true, foto:false, desc:"Vela de copo de nieve sobre base de madera de pino."},
-  {id:"base-pinita", nombre:"Piñita", precio:115, cat:"Bases", nav:true, foto:false, desc:"Vela de piña navideña sobre base de madera de pino."},
-  {id:"detallito-borreguito", nombre:"Detallito Borreguito", precio:120, cat:"Detallitos", foto:false, desc:"Vela de borreguito lista para regalar."},
+  {id:"base-copito", nombre:"Copito", precio:105, cat:"Bases", nav:true, desc:"Vela de copo de nieve sobre base de madera de pino."},
+  {id:"base-pinita", nombre:"Piñita", precio:115, cat:"Bases", nav:true, desc:"Vela de piña navideña sobre base de madera de pino."},
+  {id:"detallito-borreguito", nombre:"Detallito Borreguito", precio:120, cat:"Detallitos", desc:"Vela de borreguito en bolsita de regalo con ventana y moño."},
   {id:"detallito-reno", nombre:"Detallito Reno", precio:105, cat:"Detallitos", nav:true, foto:false, desc:"Vela de reno 2D lista para regalar."},
-  {id:"detallito-copito", nombre:"Detallito Copito", precio:105, cat:"Detallitos", nav:true, foto:false, desc:"Vela de copo de nieve lista para regalar."},
-  {id:"detallito-figura", nombre:"Detallito figura 2D", precio:80, cat:"Detallitos", foto:false, desc:"Una vela de figura 2D lista para regalar.", opciones:[["Figura",["Pino","Galleta de jengibre","Reno"]]]},
-  {id:"detallito-figura-pino", de:"detallito-figura", o:["Pino"], nombre:"Detallito figura 2D · Pino", precio:80, cat:"Detallitos", foto:false, desc:"Vela de pino 2D lista para regalar."},
+  {id:"detallito-copito", nombre:"Detallito Copito", precio:105, cat:"Detallitos", nav:true, desc:"Vela de copo de nieve en cajita navideña con moño."},
+  {id:"detallito-figura", nombre:"Detallito figura 2D", precio:80, cat:"Detallitos", ejemplo:true, nota:"Foto de ejemplo con la figura de pino: tu detallito llevará la figura que elegiste.", desc:"Una vela de figura 2D en cajita navideña con ventana.", opciones:[["Figura",["Pino","Galleta de jengibre","Reno"]]]},
+  {id:"detallito-figura-pino", de:"detallito-figura", o:["Pino"], nombre:"Detallito figura 2D · Pino", precio:80, cat:"Detallitos", img:"img/detallito-figura.jpg", desc:"Vela de pino 2D lista para regalar."},
   {id:"detallito-figura-jengibre", de:"detallito-figura", o:["Galleta de jengibre"], nombre:"Detallito figura 2D · Galleta de jengibre", precio:80, cat:"Detallitos", foto:false, desc:"Vela de galleta de jengibre 2D lista para regalar."},
   {id:"detallito-figura-reno", de:"detallito-figura", o:["Reno"], nombre:"Detallito figura 2D · Reno", precio:80, cat:"Detallitos", foto:false, desc:"Vela de reno 2D lista para regalar."},
   {id:"detallito-box-trio", nombre:"Box Trío navideño", precio:180, cat:"Detallitos", nav:true, foto:false, desc:"Cajita con tres velas navideñas."},
@@ -230,7 +230,7 @@ const PRODUCTOS = [
   {id:"corona", nombre:"Adviento", precio:550, cat:"Coronas", nav:true, max:1, desc:"Corona de Adviento con cuatro velas de ángel: tres moradas y una rosa."}
 ];
 
-MODELOS.forEach(m => PRODUCTOS.push({id:m.id, nombre:m.nombre, precio:m.precio, cat:"Modelo", foto:!!m.foto, img:m.foto ? `img/modelos/${m.id}.png` : null, desc:"Vela suelta, sin empaque."}));
+MODELOS.forEach(m => PRODUCTOS.push({id:m.id, nombre:m.nombre, precio:m.precio, cat:"Modelo", foto:!!m.foto, img:m.foto ? `img/modelos/${m.id}.${m.foto === "jpg" ? "jpg" : "png"}` : null, desc:"Vela suelta, sin empaque."}));
 const byId = Object.fromEntries(PRODUCTOS.map(p => [p.id, p]));
 $("#wa-mayoreo").href = dmLink();
 document.querySelectorAll("[data-precio]").forEach(el => el.textContent = mxn(byId[el.dataset.precio].precio));
@@ -281,7 +281,7 @@ function pintarGrid(){
   const lista = PRODUCTOS.filter(p => p.cat!=="Modelo" && !p.de && (filtro==="Todo" || (filtro==="Navidad" ? p.nav : p.cat===filtro)));
   $("#grid").innerHTML = lista.map(p => `
     <article class="prod">
-      <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : `<img src="${p.img || `img/${p.id}.jpg`}" alt="${p.nombre}" loading="lazy">`}${p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav ? '<span class="tag">Navidad</span>' : ""}</div>
+      <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : `<img src="${p.img || `img/${p.id}.jpg`}" alt="${p.nombre}" loading="lazy">`}${p.ejemplo ? `<span class="tag">Foto de ejemplo</span>` : p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav ? '<span class="tag">Navidad</span>' : ""}</div>
       <h3>${p.nombre}</h3>
       <p class="desc">${p.desc}</p>
       <div class="pie">${p.opciones
@@ -309,13 +309,13 @@ function pintarOpc(){
     ${opcionesHTML(p)}
     <div class="opc-pie"><span class="precio">${mxn(h.precio)}</span>
       <button class="cta" data-opc-add="${id}">${pedido[id] ? "Agregar otra" : "Agregar a mi pedido"}</button></div>
-    ${pedido[id] ? `<p class="opc-ya">Llevas ${pedido[id]} de ${h.o.join(" · ").toLowerCase()}. Puedes elegir otro color y agregarlo también.</p>` : `<p class="opc-ya">Puedes agregar varios colores: cada uno va por separado en tu pedido.</p>`}`;
+    ${pedido[id] ? `<p class="opc-ya">Llevas ${pedido[id]} de ${h.o.join(" · ").toLowerCase()}. Puedes elegir otra opción y agregarla también.</p>` : `<p class="opc-ya">Puedes agregar varias ${({Color:"colores",Figura:"figuras",Piezas:"opciones"})[p.opciones.at(-1)[0]] || "opciones"}: cada una va por separado en tu pedido.</p>`}`;
 }
 /* Foto en la ventana de opciones: la de la opción elegida; si esa opción no tiene foto, la del producto con una nota */
 function fotoOpc(p, h){
-  const src = h.img || p.img; if (!src) return "";
+  const src = h.img || p.img || (p.foto !== false ? `img/${p.id}.jpg` : ""); if (!src) return "";
   const ref = !h.img;
-  return `<figure class="opc-foto"><img src="${src}" alt="${h.nombre}">${ref ? `<figcaption>Foto de referencia: tu pedido será en el color que elegiste.</figcaption>` : ""}</figure>`;
+  return `<figure class="opc-foto"><img src="${src}" alt="${h.nombre}">${ref ? `<figcaption>${p.nota || "Foto de referencia: tu pedido será en el color que elegiste."}</figcaption>` : ""}</figure>`;
 }
 function abrirOpc(pid){ opcPadre = pid; opcFoco = document.activeElement; pintarOpc(); document.body.classList.add("opc-on"); $("#opc").setAttribute("aria-hidden","false"); $("#opc-cerrar").focus(); }
 function cerrarOpc(){ document.body.classList.remove("opc-on"); $("#opc").setAttribute("aria-hidden","true"); opcFoco && opcFoco.focus(); }
