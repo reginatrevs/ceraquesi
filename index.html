@@ -280,7 +280,8 @@ function pintarFiltros(){
 }
 function pintarGrid(){
   const visible = p => p.cat!=="Modelo" && !p.de && !p.oculto;
-  const lista = PRODUCTOS.filter(p => visible(p) && (filtro==="Todo" || (filtro==="Navidad" ? p.nav : p.cat===filtro)));
+  const orden = c => { const i = filtros.indexOf(c); return i < 0 ? 99 : i; };
+  const lista = PRODUCTOS.filter(p => visible(p) && (filtro==="Todo" || (filtro==="Navidad" ? p.nav : p.cat===filtro))).sort((a,b) => orden(a.cat) - orden(b.cat));
   $("#grid").innerHTML = lista.map(p => `
     <article class="prod">
       <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : `<img src="${p.img || `img/${p.id}.jpg`}" alt="${p.nombre}" loading="lazy">`}${p.ejemplo ? `<span class="tag">Foto de ejemplo</span>` : p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav ? '<span class="tag">Navidad</span>' : ""}</div>
