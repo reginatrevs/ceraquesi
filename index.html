@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261129">
+<link rel="stylesheet" href="css/estilos.css?v=20261129b">
 </head>
 <body>
 
@@ -72,10 +72,10 @@
       </div>
       <div class="grid" id="grid"></div>
 
-      <div class="por-modelo" id="por-modelo">
-        <div class="cat-tit"><h2>Velas por modelo</h2><p class="cat-sub">Las figuras, sueltas, para armar tu propio regalo o decorar. No incluyen ningún tipo de empaque.</p></div>
-        <div class="modelos" id="modelos"></div>
-      </div>
+      <a class="sueltas-cta" href="velas.html">
+        <span><span class="kicker">Velas sueltas</span><b>¿Buscas una figura en especial?</b><span class="t">Ángeles, renos, pinos, nochebuenas, Budas y velitas de deseos, sueltas y sin empaque.</span></span>
+        <span class="btn-sec">Ver velas por modelo</span>
+      </a>
 
       <div class="mayoreo" id="mayoreo">
         <div>
@@ -146,6 +146,7 @@
     </div>
     <nav aria-label="Más">
       <a href="index.html#catalogo">Catálogo</a>
+      <a href="velas.html">Velas por modelo</a>
       <a href="talleres.html">Talleres</a>
       <a href="empresas.html">Empresas y eventos</a>
       <a href="contacto.html">Contacto</a>
@@ -172,7 +173,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/comun.js?v=20261129"></script>
+<script src="js/comun.js?v=20261129b"></script>
 <script>
 /* nombre: el nombre bonito.  desc: lo que lleva (también le llega así a tu mamá en el correo).  max: piezas disponibles (si hay límite). */
 const PRODUCTOS = [
@@ -202,29 +203,10 @@ const PRODUCTOS = [
   {id:"deseos-3", nombre:"Deseos 3 piezas", precio:65, cat:"Deseos", foto:false, desc:"Set de 3 velitas de deseos."},
   {id:"deseos-5", nombre:"Deseos 5 piezas", precio:115, cat:"Deseos", foto:false, desc:"Set de 5 velitas de deseos."},
   {id:"deseos-10", nombre:"Deseos 10 piezas", precio:175, cat:"Deseos", foto:false, desc:"Set de 10 velitas de deseos."},
-  {id:"m-angel", nombre:"Ángel", precio:70, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-arbol-3d", nombre:"Árbol 3D", precio:80, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-arbol-jengibre-2d", nombre:"Árbol y jengibre 2D", precio:50, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-cirio", nombre:"Cirio navideño", precio:110, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-mano-fatima", nombre:"Mano de Fátima", precio:60, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-nochebuena", nombre:"Nochebuena", precio:20, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-pina", nombre:"Piña navideña", precio:80, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-reno-3d", nombre:"Reno 3D", precio:110, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-reno-2d", nombre:"Reno 2D", precio:65, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-trio-navidad", nombre:"Trío Navidad", precio:150, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-borreguito", nombre:"Borreguito", precio:80, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-buda", nombre:"Buda", precio:40, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-buda-elefante", nombre:"Buda elefante", precio:50, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-casa-2d", nombre:"Casa 2D", precio:50, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-copo-2d", nombre:"Copo de nieve 2D", precio:50, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-copo-3d", nombre:"Copo 3D", precio:70, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-deseos-5-color", nombre:"Deseos 5 piezas de color", precio:80, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-deseos-5-blancas", nombre:"Deseos 5 piezas blancas", precio:60, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-deseos-10-color", nombre:"Deseos 10 piezas de color", precio:140, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
-  {id:"m-deseos-10-blancas", nombre:"Deseos 10 piezas blancas", precio:110, cat:"Modelo", foto:false, desc:"Vela suelta, sin empaque."},
   {id:"corona", nombre:"Adviento", precio:550, cat:"Coronas", nav:true, max:1, desc:"Corona de Adviento con cuatro velas de ángel: tres moradas y una rosa."}
 ];
 
+MODELOS.forEach(m => PRODUCTOS.push({id:m.id, nombre:m.nombre, precio:m.precio, cat:"Modelo", foto:!!m.foto, img:m.foto ? `img/modelos/${m.id}.png` : null, desc:"Vela suelta, sin empaque."}));
 const byId = Object.fromEntries(PRODUCTOS.map(p => [p.id, p]));
 $("#wa-mayoreo").href = dmLink();
 document.querySelectorAll("[data-precio]").forEach(el => el.textContent = mxn(byId[el.dataset.precio].precio));
@@ -280,10 +262,6 @@ function pintarGrid(){
       <div class="pie"><span class="precio">${precioTxt(p)}</span><div data-acc="${p.id}">${accion(p.id)}</div></div>
     </article>`).join("");
 }
-function pintarModelos(){
-  $("#modelos").innerHTML = PRODUCTOS.filter(p => p.cat==="Modelo").map(p => `
-    <div class="modelo"><span class="m-nombre">${p.nombre}</span><span class="precio">${mxn(p.precio)}</span><div data-acc="${p.id}">${accion(p.id)}</div></div>`).join("");
-}
 $("#filtros").addEventListener("click", e => {
   const b = e.target.closest("[data-f]"); if(!b) return;
   filtro = b.dataset.f; pintarFiltros(); pintarGrid();
@@ -336,7 +314,7 @@ function pintarPanel(){
   $("#panel-body").innerHTML = `
     <div id="items">${ids.map(id => {const p=byId[id]; return `
       <div class="item">
-        ${p.foto===false ? `<div class="mini-sin" aria-hidden="true"></div>` : `<img src="img/${id}.jpg" alt="">`}
+        ${p.foto===false ? `<div class="mini-sin" aria-hidden="true"></div>` : `<img src="${p.img || `img/${id}.jpg`}" alt="">`}
         <div><h4>${p.nombre}</h4><small>${p.desc}</small><br><small>${p.precio ? mxn(p.precio) + " c/u" : "Precio por confirmar"}</small><br><button class="quitar" data-quitar="${id}">Quitar</button></div>
         <div class="qty"><button data-menos="${id}" aria-label="Menos">−</button><input aria-label="Cantidad de ${p.nombre}" inputmode="numeric" value="${pedido[id]}" data-q="${id}"><button data-mas="${id}" aria-label="Más">+</button></div>
       </div>`}).join("")}</div>
@@ -558,7 +536,7 @@ document.querySelectorAll("[data-vista]").forEach(b => b.addEventListener("click
 let vistaGuardada = "2"; try { vistaGuardada = localStorage.getItem("vista") || "2"; } catch(e) {}
 ponerVista(vistaGuardada);
 
-pintarFiltros(); pintarGrid(); pintarModelos(); pintarContador();
+pintarFiltros(); pintarGrid(); pintarContador();
 if (location.hash === "#pedido") abrir();
 </script>
 </body>
