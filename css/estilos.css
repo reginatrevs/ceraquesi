@@ -532,3 +532,14 @@ body.opc-on .opc{transform:translate(-50%,-50%);opacity:1;visibility:visible}
 .tarjeta h3{min-height:0}
 .tarjeta .precio{margin-top:auto}
 .tarjeta .t-img.foto img{width:100%;height:100%;object-fit:cover}
+/* Productos con dos fotos (producto y empaque) */
+.prod .foto .f2{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.prod .foto.alt .f2{opacity:1}
+@media (hover:hover){.prod .foto:hover .f2{opacity:1}.prod .foto.alt:hover .f2{opacity:0}}
+.prod .ver-otra{position:absolute;inset:0;background:transparent;border:0;cursor:pointer;z-index:1}
+.prod .ver-otra:focus-visible{outline:2px solid var(--oxido);outline-offset:-4px}
+.prod .puntos{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;z-index:2;pointer-events:none}
+.prod .puntos i{width:7px;height:7px;border-radius:50%;background:rgba(237,230,216,.95);box-shadow:0 0 0 1px rgba(58,42,34,.25)}
+.prod .puntos i:first-child,.prod .foto.alt .puntos i:last-child{background:var(--nogal)}
+.prod .foto.alt .puntos i:first-child{background:rgba(237,230,216,.95)}
+@media (hover:hover){.prod .foto:hover .puntos i:first-child{background:rgba(237,230,216,.95)}.prod .foto:hover .puntos i:last-child{background:var(--nogal)}}

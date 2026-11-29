@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261129j">
+<link rel="stylesheet" href="css/estilos.css?v=20261129k">
 </head>
 <body>
 
@@ -179,7 +179,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/comun.js?v=20261129j"></script>
+<script src="js/comun.js?v=20261129k"></script>
 <script>
 /* nombre: el nombre bonito.  desc: lo que lleva (también le llega así a tu mamá en el correo).  max: piezas disponibles (si hay límite). */
 const PRODUCTOS = [
@@ -197,11 +197,11 @@ const PRODUCTOS = [
   {id:"plato-reno", nombre:"Plato Reno", precio:350, cat:"Platos", nav:true, desc:"Vela en plato de 4 pabilos con un renito y toppings navideños."},
   {id:"plato-fatima", nombre:"Jardín", precio:310, cat:"Platos", desc:"Vela en plato de 4 pabilos con mano de Fátima y tres suculentas de cera."},
   {id:"plato-buda", nombre:"Zen", precio:310, cat:"Platos", desc:"Vela en plato de 4 pabilos con un Buda y tres suculentas de cera."},
-  {id:"base-copito", nombre:"Copito", precio:105, cat:"Bases", nav:true, desc:"Vela de copo de nieve sobre base de madera de pino."},
+  {id:"base-copito", nombre:"Copito", precio:105, cat:"Bases", nav:true, fotos:["img/base-copito.jpg","img/base-copito-2.jpg"], desc:"Vela de copo de nieve sobre base de madera de pino."},
   {id:"base-pinita", nombre:"Piñita", precio:115, cat:"Bases", nav:true, desc:"Vela de piña navideña sobre base de madera de pino."},
   {id:"detallito-borreguito", nombre:"Detallito Borreguito", precio:120, cat:"Detallitos", desc:"Vela de borreguito en bolsita de regalo con ventana y moño."},
   {id:"detallito-reno", oculto:true, nombre:"Detallito Reno", precio:105, cat:"Detallitos", nav:true, foto:false, desc:"Vela de reno 2D lista para regalar."},
-  {id:"detallito-copito", nombre:"Detallito Copito", precio:105, cat:"Detallitos", nav:true, desc:"Vela de copo de nieve en cajita navideña con moño."},
+  {id:"detallito-copito", nombre:"Detallito Copito", precio:105, cat:"Detallitos", nav:true, fotos:["img/detallito-copito.jpg","img/detallito-copito-2.jpg"], desc:"Vela de copo de nieve en cajita navideña con moño."},
   {id:"detallito-figura", nombre:"Detallito figura 2D", precio:80, cat:"Detallitos", ejemplo:true, nota:"Foto de ejemplo con la figura de pino: tu detallito llevará la figura que elegiste.", desc:"Una vela de figura 2D en cajita navideña con ventana.", opciones:[["Figura",["Pino","Galleta de jengibre","Reno"]]]},
   {id:"detallito-figura-pino", de:"detallito-figura", o:["Pino"], nombre:"Detallito figura 2D · Pino", precio:80, cat:"Detallitos", img:"img/detallito-figura.jpg", desc:"Vela de pino 2D lista para regalar."},
   {id:"detallito-figura-jengibre", de:"detallito-figura", o:["Galleta de jengibre"], nombre:"Detallito figura 2D · Galleta de jengibre", precio:80, cat:"Detallitos", foto:false, desc:"Vela de galleta de jengibre 2D lista para regalar."},
@@ -284,7 +284,7 @@ function pintarGrid(){
   const lista = PRODUCTOS.filter(p => visible(p) && (filtro==="Todo" || (filtro==="Navidad" ? p.nav : p.cat===filtro))).sort((a,b) => orden(a.cat) - orden(b.cat));
   $("#grid").innerHTML = lista.map(p => `
     <article class="prod">
-      <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : `<img src="${p.img || `img/${p.id}.jpg`}" alt="${p.nombre}" loading="lazy">`}${p.ejemplo ? `<span class="tag">Foto de ejemplo</span>` : p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav ? '<span class="tag">Navidad</span>' : ""}</div>
+      <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : (p.fotos ? `<img src="${p.fotos[0]}" alt="${p.nombre}" loading="lazy"><img class="f2" src="${p.fotos[1]}" alt="${p.nombre}, otra vista" loading="lazy"><button type="button" class="ver-otra" aria-label="Ver otra foto de ${p.nombre}"></button><span class="puntos" aria-hidden="true"><i></i><i></i></span>` : `<img src="${p.img || `img/${p.id}.jpg`}" alt="${p.nombre}" loading="lazy">`)}${p.ejemplo ? `<span class="tag">Foto de ejemplo</span>` : p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav ? '<span class="tag">Navidad</span>' : ""}</div>
       <h3>${p.nombre}</h3>
       <p class="desc">${p.desc}</p>
       <div class="pie">${p.opciones
@@ -331,6 +331,10 @@ document.addEventListener("click", e => {
 });
 $("#opc-cerrar").onclick = cerrarOpc; $("#opc-velo").onclick = cerrarOpc;
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("opc-on")) cerrarOpc(); });
+document.addEventListener("click", e => {
+  const b = e.target.closest(".ver-otra"); if (!b) return;
+  b.closest(".foto").classList.toggle("alt");
+});
 $("#filtros").addEventListener("click", e => {
   const b = e.target.closest("[data-f]"); if(!b) return;
   filtro = b.dataset.f; pintarFiltros(); pintarGrid();
