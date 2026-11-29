@@ -543,3 +543,4 @@ body.opc-on .opc{transform:translate(-50%,-50%);opacity:1;visibility:visible}
 .prod .puntos i:first-child,.prod .foto.alt .puntos i:last-child{background:var(--nogal)}
 .prod .foto.alt .puntos i:first-child{background:rgba(237,230,216,.95)}
 @media (hover:hover){.prod .foto:hover .puntos i:first-child{background:rgba(237,230,216,.95)}.prod .foto:hover .puntos i:last-child{background:var(--nogal)}}
+.filtro-nota{width:100%;margin:4px 0 0;font:italic 400 20px/1.3 var(--serif);color:var(--nogal)}
