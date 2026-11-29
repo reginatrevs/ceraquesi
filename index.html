@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261129n">
+<link rel="stylesheet" href="css/estilos.css?v=20261129o">
 </head>
 <body>
 
@@ -179,7 +179,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/comun.js?v=20261129n"></script>
+<script src="js/comun.js?v=20261129o"></script>
 <script>
 /* nombre: el nombre bonito.  desc: lo que lleva (también le llega así a tu mamá en el correo).  max: piezas disponibles (si hay límite). */
 const PRODUCTOS = [
@@ -209,20 +209,20 @@ const PRODUCTOS = [
   {id:"detallito-box-trio", oculto:true, nombre:"Box Trío navideño", precio:180, cat:"Detallitos", nav:true, foto:false, desc:"Cajita con tres velas navideñas."},
   {id:"postal-2d", oculto:true, nombre:"Postal 2D", precio:70, cat:"Postales", nav:true, foto:false, desc:"Postal con una vela de figura 2D."},
   {id:"postal-deseos", oculto:true, nombre:"Postal Deseos", precio:40, cat:"Postales", foto:false, desc:"Postal con velitas de deseos."},
-  {id:"caja-deseos-5p", nav:true, an:true, img:"img/deseos/5-multicolor.jpg", fotos:["img/deseos/5-multicolor.jpg","img/detallito-copito-2.jpg"], nombre:"Caja de deseos · 5 piezas", precio:100, cat:"Deseos", desc:"5 velitas con palabras (Unión, Salud, Fe, Gratitud y Viajes) en caja de regalo con listón, papel china decorado y sticker.", nota:"Foto de referencia de las velitas: las tuyas serán del color que elegiste. Se entregan en caja de regalo.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
+  {id:"caja-deseos-5p", pronto:"Disponible el martes 1 de diciembre", nav:true, an:true, img:"img/deseos/5-multicolor.jpg", fotos:["img/deseos/5-multicolor.jpg","img/detallito-copito-2.jpg"], nombre:"Caja de deseos · 5 piezas", precio:100, cat:"Deseos", desc:"5 velitas con palabras (Unión, Salud, Fe, Gratitud y Viajes) en caja de regalo con listón, papel china decorado y sticker.", nota:"Foto de referencia de las velitas: las tuyas serán del color que elegiste. Se entregan en caja de regalo.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
   {id:"caja-deseos-5-blanco", img:"img/deseos/5-blanco.jpg", de:"caja-deseos-5p", o:["Blanco"], nombre:"Caja de deseos · 5 piezas, blanco", precio:100, cat:"Deseos", desc:"Caja con 5 velitas de deseos (blanco), listón, papel china decorado y sticker."},
   {id:"caja-deseos-5-rosa", de:"caja-deseos-5p", o:["Rosa"], nombre:"Caja de deseos · 5 piezas, rosa", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (rosa), listón, papel china decorado y sticker."},
   {id:"caja-deseos-5-rojo", de:"caja-deseos-5p", o:["Rojo"], nombre:"Caja de deseos · 5 piezas, rojo", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (rojo), listón, papel china decorado y sticker."},
   {id:"caja-deseos-5-verde", de:"caja-deseos-5p", o:["Verde"], nombre:"Caja de deseos · 5 piezas, verde", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (verde), listón, papel china decorado y sticker."},
   {id:"caja-deseos-5-multicolor", img:"img/deseos/5-multicolor.jpg", de:"caja-deseos-5p", o:["Multicolor"], nombre:"Caja de deseos · 5 piezas, multicolor", precio:140, cat:"Deseos", desc:"Caja con 5 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-10p", nav:true, an:true, img:"img/deseos/10-multicolor.jpg", fotos:["img/deseos/10-multicolor.jpg","img/detallito-copito-2.jpg"], nombre:"Caja de deseos · 10 piezas", precio:160, cat:"Deseos", desc:"10 velitas con palabras (dos de Unión, Salud, Fe, Gratitud y Viajes) en caja de regalo con listón, papel china decorado y sticker.", nota:"Foto de referencia de las velitas: las tuyas serán del color que elegiste. Se entregan en caja de regalo.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
+  {id:"caja-deseos-10p", pronto:"Disponible el martes 1 de diciembre", nav:true, an:true, img:"img/deseos/10-multicolor.jpg", fotos:["img/deseos/10-multicolor.jpg","img/detallito-copito-2.jpg"], nombre:"Caja de deseos · 10 piezas", precio:160, cat:"Deseos", desc:"10 velitas con palabras (dos de Unión, Salud, Fe, Gratitud y Viajes) en caja de regalo con listón, papel china decorado y sticker.", nota:"Foto de referencia de las velitas: las tuyas serán del color que elegiste. Se entregan en caja de regalo.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
   {id:"caja-deseos-10-blanco", img:"img/deseos/10-blanco.jpg", de:"caja-deseos-10p", o:["Blanco"], nombre:"Caja de deseos · 10 piezas, blanco", precio:160, cat:"Deseos", desc:"Caja con 10 velitas de deseos (blanco), listón, papel china decorado y sticker."},
   {id:"caja-deseos-10-rosa", de:"caja-deseos-10p", o:["Rosa"], nombre:"Caja de deseos · 10 piezas, rosa", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (rosa), listón, papel china decorado y sticker."},
   {id:"caja-deseos-10-rojo", de:"caja-deseos-10p", o:["Rojo"], nombre:"Caja de deseos · 10 piezas, rojo", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (rojo), listón, papel china decorado y sticker."},
   {id:"caja-deseos-10-verde", de:"caja-deseos-10p", o:["Verde"], nombre:"Caja de deseos · 10 piezas, verde", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (verde), listón, papel china decorado y sticker."},
   {id:"caja-deseos-10-multicolor", img:"img/deseos/10-multicolor.jpg", de:"caja-deseos-10p", o:["Multicolor"], nombre:"Caja de deseos · 10 piezas, multicolor", precio:200, cat:"Deseos", desc:"Caja con 10 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
-  {id:"set-deseos-5p", nombre:"Set de deseos · 5 piezas", precio:0, cat:"Deseos", nav:true, an:true, img:"img/deseos/5-multicolor.jpg", etiqueta:"Sin caja", pronto:"Disponible el lunes 30", desc:"5 velitas con palabras (Unión, Salud, Fe, Gratitud y Viajes), sin caja: envueltas en papel china con cordón."},
-  {id:"set-deseos", nav:true, an:true, img:"img/deseos/10-multicolor.jpg", nombre:"Set de deseos · 10 piezas", precio:50, cat:"Deseos", desc:"10 velitas con palabras (dos de Unión, Salud, Fe, Gratitud y Viajes), sin caja: envueltas en papel china con cordón.", nota:"Foto de referencia de las velitas: las tuyas serán del color que elegiste. Se entregan envueltas en papel china con cordón.", etiqueta:"Sin caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
+  {id:"set-deseos-5p", pronto:"Disponible el martes 1 de diciembre", nombre:"Set de deseos · 5 piezas", precio:0, cat:"Deseos", nav:true, an:true, img:"img/deseos/5-multicolor.jpg", etiqueta:"Sin caja", desc:"5 velitas con palabras (Unión, Salud, Fe, Gratitud y Viajes), sin caja: envueltas en papel china con cordón."},
+  {id:"set-deseos", pronto:"Disponible el martes 1 de diciembre", nav:true, an:true, img:"img/deseos/10-multicolor.jpg", nombre:"Set de deseos · 10 piezas", precio:50, cat:"Deseos", desc:"10 velitas con palabras (dos de Unión, Salud, Fe, Gratitud y Viajes), sin caja: envueltas en papel china con cordón.", nota:"Foto de referencia de las velitas: las tuyas serán del color que elegiste. Se entregan envueltas en papel china con cordón.", etiqueta:"Sin caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
   {id:"set-deseos-blanco", img:"img/deseos/10-blanco.jpg", de:"set-deseos", o:["Blanco"], nombre:"Set de deseos · 10 piezas, blanco", precio:50, cat:"Deseos", desc:"10 velitas de deseos (blanco), sin caja."},
   {id:"set-deseos-rosa", de:"set-deseos", o:["Rosa"], nombre:"Set de deseos · 10 piezas, rosa", precio:60, cat:"Deseos", foto:false, desc:"10 velitas de deseos (rosa), sin caja."},
   {id:"set-deseos-rojo", de:"set-deseos", o:["Rojo"], nombre:"Set de deseos · 10 piezas, rojo", precio:60, cat:"Deseos", foto:false, desc:"10 velitas de deseos (rojo), sin caja."},
@@ -294,7 +294,7 @@ function pintarGrid(){
       <h3>${p.nombre}</h3>
       <p class="desc">${p.desc}</p>
       <div class="pie">${p.pronto
-        ? `<span class="precio">${p.pronto}</span><button class="add pronto" type="button" disabled>Pronto</button>`
+        ? `<div class="pronto-box"><button class="add pronto" type="button" disabled>Pronto</button><span class="pronto-fecha">${p.pronto}</span></div>`
         : p.opciones
         ? `<span class="precio">Desde ${mxn(Math.min(...hijos(p.id).map(h => h.precio)))}</span><button class="add" data-opc="${p.id}">Elegir</button>`
         : `<span class="precio">${precioTxt(p)}</span><div data-acc="${p.id}">${accion(p.id)}</div>`}</div>
