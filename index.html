@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261129d">
+<link rel="stylesheet" href="css/estilos.css?v=20261129e">
 </head>
 <body>
 
@@ -174,7 +174,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/comun.js?v=20261129d"></script>
+<script src="js/comun.js?v=20261129e"></script>
 <script>
 /* nombre: el nombre bonito.  desc: lo que lleva (también le llega así a tu mamá en el correo).  max: piezas disponibles (si hay límite). */
 const PRODUCTOS = [
@@ -204,13 +204,17 @@ const PRODUCTOS = [
   {id:"detallito-box-trio", nombre:"Box Trío navideño", precio:180, cat:"Detallitos", nav:true, foto:false, desc:"Cajita con tres velas navideñas."},
   {id:"postal-2d", nombre:"Postal 2D", precio:70, cat:"Postales", nav:true, foto:false, desc:"Postal con una vela de figura 2D."},
   {id:"postal-deseos", nombre:"Postal Deseos", precio:40, cat:"Postales", foto:false, desc:"Postal con velitas de deseos."},
-  {id:"caja-deseos", nombre:"Caja de deseos", precio:100, cat:"Deseos", foto:false, desc:"Velitas de deseos en caja con listón, papel china decorado y sticker.", opciones:[["Piezas",["5","10"]],["Color",["Blanco","1 color","Diferentes colores"]]]},
+  {id:"caja-deseos", nombre:"Caja de deseos", precio:100, cat:"Deseos", foto:false, desc:"Velitas de deseos en caja con listón, papel china decorado y sticker.", opciones:[["Piezas",["5","10"]],["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
   {id:"caja-deseos-5-blanco", de:"caja-deseos", o:["5","Blanco"], nombre:"Caja de deseos · 5 piezas, blanco", precio:100, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (blanco), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-5-1color", de:"caja-deseos", o:["5","1 color"], nombre:"Caja de deseos · 5 piezas, 1 color", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (1 color), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-5-colores", de:"caja-deseos", o:["5","Diferentes colores"], nombre:"Caja de deseos · 5 piezas, diferentes colores", precio:140, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (diferentes colores), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-5-rosa", de:"caja-deseos", o:["5","Rosa"], nombre:"Caja de deseos · 5 piezas, rosa", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (rosa), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-5-rojo", de:"caja-deseos", o:["5","Rojo"], nombre:"Caja de deseos · 5 piezas, rojo", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (rojo), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-5-verde", de:"caja-deseos", o:["5","Verde"], nombre:"Caja de deseos · 5 piezas, verde", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (verde), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-5-multicolor", de:"caja-deseos", o:["5","Multicolor"], nombre:"Caja de deseos · 5 piezas, multicolor", precio:140, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
   {id:"caja-deseos-10-blanco", de:"caja-deseos", o:["10","Blanco"], nombre:"Caja de deseos · 10 piezas, blanco", precio:160, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (blanco), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-10-1color", de:"caja-deseos", o:["10","1 color"], nombre:"Caja de deseos · 10 piezas, 1 color", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (1 color), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-10-colores", de:"caja-deseos", o:["10","Diferentes colores"], nombre:"Caja de deseos · 10 piezas, diferentes colores", precio:200, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (diferentes colores), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-10-rosa", de:"caja-deseos", o:["10","Rosa"], nombre:"Caja de deseos · 10 piezas, rosa", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (rosa), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-10-rojo", de:"caja-deseos", o:["10","Rojo"], nombre:"Caja de deseos · 10 piezas, rojo", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (rojo), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-10-verde", de:"caja-deseos", o:["10","Verde"], nombre:"Caja de deseos · 10 piezas, verde", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (verde), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-10-multicolor", de:"caja-deseos", o:["10","Multicolor"], nombre:"Caja de deseos · 10 piezas, multicolor", precio:200, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
   {id:"corona", nombre:"Adviento", precio:550, cat:"Coronas", nav:true, max:1, desc:"Corona de Adviento con cuatro velas de ángel: tres moradas y una rosa."}
 ];
 
