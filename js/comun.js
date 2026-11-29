@@ -13,6 +13,30 @@ const CONFIG = {
   scriptUrl: "https://script.google.com/macros/s/AKfycbzxGV79Wub-O_1iUVJa59o1ntMMzXPUDeoQ0zk_K7if5xXVDgKQpU79o0fzxbfMmoxM/exec" // Google Apps Script (Pedidos Cera que sí)
 };
 
+/* Velas por modelo (sueltas, sin empaque). Se usan en velas.html y en el pedido. */
+const MODELOS = [
+  {grupo:"Navidad", id:"m-angel", nombre:"Ángel", precio:70},
+  {grupo:"Navidad", id:"m-arbol-3d", nombre:"Árbol 3D", precio:80},
+  {grupo:"Navidad", id:"m-arbol-jengibre-2d", nombre:"Árbol y jengibre 2D", precio:50},
+  {grupo:"Navidad", id:"m-cirio", nombre:"Cirio navideño", precio:110},
+  {grupo:"Navidad", id:"m-nochebuena", nombre:"Nochebuena", precio:20},
+  {grupo:"Navidad", id:"m-pina", nombre:"Piña navideña", precio:80},
+  {grupo:"Navidad", id:"m-reno-3d", nombre:"Reno 3D", precio:110},
+  {grupo:"Navidad", id:"m-reno-2d", nombre:"Reno 2D", precio:65},
+  {grupo:"Navidad", id:"m-trio-navidad", nombre:"Trío Navidad", precio:150},
+  {grupo:"Navidad", id:"m-borreguito", nombre:"Borreguito", precio:80},
+  {grupo:"Navidad", id:"m-casa-2d", nombre:"Casa 2D", precio:50},
+  {grupo:"Navidad", id:"m-copo-2d", nombre:"Copo de nieve 2D", precio:50},
+  {grupo:"Navidad", id:"m-copo-3d", nombre:"Copo 3D", precio:70},
+  {grupo:"Calma y jardín", id:"m-mano-fatima", nombre:"Mano de Fátima", precio:60},
+  {grupo:"Calma y jardín", id:"m-buda", nombre:"Buda", precio:40},
+  {grupo:"Calma y jardín", id:"m-buda-elefante", nombre:"Buda elefante", precio:50},
+  {grupo:"Deseos", id:"m-deseos-5-color", nombre:"Deseos 5 piezas de color", precio:80},
+  {grupo:"Deseos", id:"m-deseos-5-blancas", nombre:"Deseos 5 piezas blancas", precio:60},
+  {grupo:"Deseos", id:"m-deseos-10-color", nombre:"Deseos 10 piezas de color", precio:140},
+  {grupo:"Deseos", id:"m-deseos-10-blancas", nombre:"Deseos 10 piezas blancas", precio:110},
+];
+
 /* Talleres abiertos. Para abrir uno, pon la fecha (ej. "Sáb 6 dic, 11:00") y el precio.
    Si fecha está vacía, sale como "Sin fechas por ahora" y la gente puede pedir que le avisen. */
 const TALLERES = [
