@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261129h">
+<link rel="stylesheet" href="css/estilos.css?v=20261129i">
 </head>
 <body>
 
@@ -75,7 +75,7 @@
   </div>
 </footer>
 
-<script src="js/comun.js?v=20261129h"></script>
+<script src="js/comun.js?v=20261129i"></script>
 
 <script>
 const ICONOS = {
@@ -103,15 +103,14 @@ function tarjetas(g){
       vistos.add(m.padre);
       const vs = MODELOS.filter(x => x.padre === m.padre), sel = vs.find(x => x.id === elegida[m.padre]) || vs[0];
       return `<article class="tarjeta" data-padre-m="${m.padre}">
-        <div class="t-img"><span class="t-ico">${icono(g)}</span></div>
-        <h3>${m.padre}</h3>
+                <h3>${m.padre}</h3>
         <div class="opciones" role="group" aria-label="Color"><span class="op-tit">10 piezas · Color</span>${vs.map(x => `<button type="button" class="op" data-mv="${x.id}" aria-pressed="${x === sel}">${x.v}</button>`).join("")}</div>
         <span class="precio" data-pm>${mxn(sel.precio)}</span>
         <div data-acc="${sel.id}">${accion(sel.id)}</div>
       </article>`;
     }
     return `<article class="tarjeta">
-      <div class="t-img">${m.foto ? `<img src="img/modelos/${m.id}.png" alt="${m.nombre}" loading="lazy">` : `<span class="t-ico">${icono(g)}</span>`}</div>
+      ${m.foto ? `<div class="t-img"><img src="img/modelos/${m.id}.png" alt="${m.nombre}" loading="lazy"></div>` : ""}
       <h3>${m.nombre}</h3>
       <span class="precio">${mxn(m.precio)}</span>
       <div data-acc="${m.id}">${accion(m.id)}</div>
