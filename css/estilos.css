@@ -500,3 +500,11 @@ fieldset.direccion legend{font:12px var(--mono);letter-spacing:.14em;text-transf
 @media (min-width:821px){.links a{white-space:nowrap}}
 @media (min-width:821px) and (max-width:1120px){.links{gap:18px}.links a{font-size:14px}.links a[href$="#preguntas"]{display:none}}
 .btn-cot{white-space:nowrap}
+/* Opciones de un producto (figura, piezas, color) */
+.opciones{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 4px}
+.op-tit{width:100%;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--suave);margin-bottom:2px}
+.op{border:1px solid rgba(58,42,34,.35);background:transparent;color:var(--nogal);border-radius:999px;padding:7px 12px;font:13px var(--sans);cursor:pointer;min-height:36px}
+.op[aria-pressed="true"]{background:var(--nogal);border-color:var(--nogal);color:var(--cera)}
+.op:focus-visible{outline:2px solid var(--oxido);outline-offset:2px}
+@media (max-width:820px){.op{padding:6px 10px;font-size:12px}}
+@media (max-width:820px){.toast{white-space:normal;width:max-content;max-width:calc(100% - 32px);border-radius:18px;text-align:center;line-height:1.4}}

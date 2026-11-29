@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261129c">
+<link rel="stylesheet" href="css/estilos.css?v=20261129d">
 </head>
 <body>
 
@@ -75,7 +75,7 @@
   </div>
 </footer>
 
-<script src="js/comun.js?v=20261129c"></script>
+<script src="js/comun.js?v=20261129d"></script>
 
 <script>
 const ICONOS = {
@@ -83,9 +83,10 @@ const ICONOS = {
   "Calma y jardín": '<path d="M12 20c-4 0-7-3-7-7 3 0 5 1 7 4 2-3 4-4 7-4 0 4-3 7-7 7z"/><path d="M12 17c-1.5-3-1.5-7 0-11 1.5 4 1.5 8 0 11z"/>',
   "Deseos": '<path d="M7 21V11M12 21V9M17 21V11"/><path d="M7 8c1 1 1 2 0 2s-1-1 0-2zM12 6c1 1 1 2 0 2s-1-1 0-2zM17 8c1 1 1 2 0 2s-1-1 0-2z"/>'
 };
-const TEXTOS = { "Navidad": "Para el árbol, la mesa o un regalito.", "Calma y jardín": "Para tu rincón tranquilo.", "Deseos": "Velitas para pedir un deseo." };
+const TEXTOS = { "Navidad": "Para el árbol, la mesa o un regalito.", "Calma y jardín": "Para tu rincón tranquilo.", "Deseos": "Velitas para pedir un deseo, sin caja. ¿La quieres en caja? Está en Sets de velas." };
 let pedido = {};
 try { pedido = JSON.parse(localStorage.getItem("pedido") || "{}"); } catch(e) {}
+Object.keys(pedido).forEach(id => { if (id.startsWith("m-") && !MODELOS.some(m => m.id === id)) delete pedido[id]; });
 const guardar = () => { try { localStorage.setItem("pedido", JSON.stringify(pedido)); } catch(e) {} };
 const contar = () => { const n = $("#contador"); if (n) n.textContent = Object.values(pedido).reduce((a,b) => a+b, 0); };
 const icono = g => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONOS[g] || ICONOS.Navidad}</svg>`;
@@ -94,18 +95,36 @@ function accion(id){
   if (!q) return `<button class="add" data-mas="${id}">Agregar</button>`;
   return `<div class="paso-q"><button data-menos="${id}" aria-label="Quitar uno">−</button><input aria-label="Cantidad" inputmode="numeric" value="${q}" data-q="${id}"><button data-mas="${id}" aria-label="Agregar uno">+</button></div>`;
 }
+function tarjetas(g){
+  const vistos = new Set();
+  return MODELOS.filter(m => m.grupo === g).map(m => {
+    if (m.padre) {
+      if (vistos.has(m.padre)) return "";
+      vistos.add(m.padre);
+      const vs = MODELOS.filter(x => x.padre === m.padre), sel = vs.find(x => x.id === elegida[m.padre]) || vs[0];
+      return `<article class="tarjeta" data-padre-m="${m.padre}">
+        <div class="t-img"><span class="t-ico">${icono(g)}</span></div>
+        <h3>${m.padre}</h3>
+        <div class="opciones" role="group" aria-label="Color"><span class="op-tit">10 piezas · Color</span>${vs.map(x => `<button type="button" class="op" data-mv="${x.id}" aria-pressed="${x === sel}">${x.v}</button>`).join("")}</div>
+        <span class="precio" data-pm>${mxn(sel.precio)}</span>
+        <div data-acc="${sel.id}">${accion(sel.id)}</div>
+      </article>`;
+    }
+    return `<article class="tarjeta">
+      <div class="t-img">${m.foto ? `<img src="img/modelos/${m.id}.png" alt="${m.nombre}" loading="lazy">` : `<span class="t-ico">${icono(g)}</span>`}</div>
+      <h3>${m.nombre}</h3>
+      <span class="precio">${mxn(m.precio)}</span>
+      <div data-acc="${m.id}">${accion(m.id)}</div>
+    </article>`;
+  }).join("");
+}
+const elegida = {};
 function pintar(){
   const grupos = [...new Set(MODELOS.map(m => m.grupo))];
   $("#grupos").innerHTML = grupos.map(g => `
     <div class="grupo-m">
       <div class="grupo-tit"><h2>${g}</h2><p>${TEXTOS[g] || ""}</p></div>
-      <div class="tarjetas">${MODELOS.filter(m => m.grupo === g).map(m => `
-        <article class="tarjeta">
-          <div class="t-img">${m.foto ? `<img src="img/modelos/${m.id}.png" alt="${m.nombre}" loading="lazy">` : `<span class="t-ico">${icono(g)}</span>`}</div>
-          <h3>${m.nombre}</h3>
-          <span class="precio">${mxn(m.precio)}</span>
-          <div data-acc="${m.id}">${accion(m.id)}</div>
-        </article>`).join("")}</div>
+      <div class="tarjetas">${tarjetas(g)}</div>
     </div>`).join("") + `<p class="nota-m">*No incluyen ningún tipo de empaque. ¿Las quieres listas para regalar? <a href="index.html#catalogo">Ver sets de velas</a></p>`;
 }
 function fijar(id, n){
@@ -125,6 +144,14 @@ $("#grupos").addEventListener("click", e => {
   fijar(id, (pedido[id] || 0) + (b.dataset.mas ? 1 : -1));
   if (b.dataset.mas) { const m = MODELOS.find(x => x.id === id); toast(nuevo ? m.nombre + " agregado" : m.nombre + ": " + pedido[id] + " en tu pedido"); }
   const f = document.querySelector(`[data-acc="${id}"] [data-mas]`); if (f) f.focus({preventScroll:true});
+});
+$("#grupos").addEventListener("click", e => {
+  const b = e.target.closest("[data-mv]"); if (!b) return;
+  const card = b.closest("[data-padre-m]"), m = MODELOS.find(x => x.id === b.dataset.mv);
+  elegida[card.dataset.padreM] = m.id;
+  card.querySelectorAll("[data-mv]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  card.querySelector("[data-pm]").textContent = mxn(m.precio);
+  const acc = card.querySelector("[data-acc]"); acc.dataset.acc = m.id; acc.innerHTML = accion(m.id);
 });
 $("#grupos").addEventListener("change", e => { const id = e.target.dataset.q; if (id) fijar(id, parseInt(e.target.value, 10) || 0); });
 pintar(); contar();
