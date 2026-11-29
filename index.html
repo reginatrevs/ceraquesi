@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261129e">
+<link rel="stylesheet" href="css/estilos.css?v=20261129g">
 </head>
 <body>
 
@@ -172,9 +172,14 @@
   <div class="panel-body" id="panel-body"></div>
 </aside>
 
+<div class="opc-velo" id="opc-velo"></div>
+<div class="opc" id="opc" role="dialog" aria-modal="true" aria-labelledby="opc-titulo" aria-hidden="true">
+  <button class="cerrar" id="opc-cerrar" aria-label="Cerrar">×</button>
+  <div id="opc-cuerpo"></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/comun.js?v=20261129e"></script>
+<script src="js/comun.js?v=20261129g"></script>
 <script>
 /* nombre: el nombre bonito.  desc: lo que lleva (también le llega así a tu mamá en el correo).  max: piezas disponibles (si hay límite). */
 const PRODUCTOS = [
@@ -204,17 +209,24 @@ const PRODUCTOS = [
   {id:"detallito-box-trio", nombre:"Box Trío navideño", precio:180, cat:"Detallitos", nav:true, foto:false, desc:"Cajita con tres velas navideñas."},
   {id:"postal-2d", nombre:"Postal 2D", precio:70, cat:"Postales", nav:true, foto:false, desc:"Postal con una vela de figura 2D."},
   {id:"postal-deseos", nombre:"Postal Deseos", precio:40, cat:"Postales", foto:false, desc:"Postal con velitas de deseos."},
-  {id:"caja-deseos", nombre:"Caja de deseos", precio:100, cat:"Deseos", foto:false, desc:"Velitas de deseos en caja con listón, papel china decorado y sticker.", opciones:[["Piezas",["5","10"]],["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
-  {id:"caja-deseos-5-blanco", de:"caja-deseos", o:["5","Blanco"], nombre:"Caja de deseos · 5 piezas, blanco", precio:100, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (blanco), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-5-rosa", de:"caja-deseos", o:["5","Rosa"], nombre:"Caja de deseos · 5 piezas, rosa", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (rosa), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-5-rojo", de:"caja-deseos", o:["5","Rojo"], nombre:"Caja de deseos · 5 piezas, rojo", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (rojo), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-5-verde", de:"caja-deseos", o:["5","Verde"], nombre:"Caja de deseos · 5 piezas, verde", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (verde), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-5-multicolor", de:"caja-deseos", o:["5","Multicolor"], nombre:"Caja de deseos · 5 piezas, multicolor", precio:140, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-10-blanco", de:"caja-deseos", o:["10","Blanco"], nombre:"Caja de deseos · 10 piezas, blanco", precio:160, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (blanco), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-10-rosa", de:"caja-deseos", o:["10","Rosa"], nombre:"Caja de deseos · 10 piezas, rosa", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (rosa), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-10-rojo", de:"caja-deseos", o:["10","Rojo"], nombre:"Caja de deseos · 10 piezas, rojo", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (rojo), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-10-verde", de:"caja-deseos", o:["10","Verde"], nombre:"Caja de deseos · 10 piezas, verde", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (verde), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-10-multicolor", de:"caja-deseos", o:["10","Multicolor"], nombre:"Caja de deseos · 10 piezas, multicolor", precio:200, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-5p", nombre:"Caja de deseos · 5 piezas", precio:100, cat:"Deseos", foto:false, desc:"5 velitas de deseos en caja de regalo con listón, papel china decorado y sticker.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
+  {id:"caja-deseos-5-blanco", de:"caja-deseos-5p", o:["Blanco"], nombre:"Caja de deseos · 5 piezas, blanco", precio:100, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (blanco), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-5-rosa", de:"caja-deseos-5p", o:["Rosa"], nombre:"Caja de deseos · 5 piezas, rosa", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (rosa), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-5-rojo", de:"caja-deseos-5p", o:["Rojo"], nombre:"Caja de deseos · 5 piezas, rojo", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (rojo), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-5-verde", de:"caja-deseos-5p", o:["Verde"], nombre:"Caja de deseos · 5 piezas, verde", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (verde), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-5-multicolor", de:"caja-deseos-5p", o:["Multicolor"], nombre:"Caja de deseos · 5 piezas, multicolor", precio:140, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-10p", nombre:"Caja de deseos · 10 piezas", precio:160, cat:"Deseos", foto:false, desc:"10 velitas de deseos en caja de regalo con listón, papel china decorado y sticker.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
+  {id:"caja-deseos-10-blanco", de:"caja-deseos-10p", o:["Blanco"], nombre:"Caja de deseos · 10 piezas, blanco", precio:160, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (blanco), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-10-rosa", de:"caja-deseos-10p", o:["Rosa"], nombre:"Caja de deseos · 10 piezas, rosa", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (rosa), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-10-rojo", de:"caja-deseos-10p", o:["Rojo"], nombre:"Caja de deseos · 10 piezas, rojo", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (rojo), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-10-verde", de:"caja-deseos-10p", o:["Verde"], nombre:"Caja de deseos · 10 piezas, verde", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (verde), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-10-multicolor", de:"caja-deseos-10p", o:["Multicolor"], nombre:"Caja de deseos · 10 piezas, multicolor", precio:200, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
+  {id:"set-deseos", nombre:"Set de deseos · 10 piezas", precio:50, cat:"Deseos", foto:false, desc:"Solo las velitas, sin caja: 10 piezas.", etiqueta:"Sin caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
+  {id:"set-deseos-blanco", de:"set-deseos", o:["Blanco"], nombre:"Set de deseos · 10 piezas, blanco", precio:50, cat:"Deseos", foto:false, desc:"10 velitas de deseos (blanco), sin caja."},
+  {id:"set-deseos-rosa", de:"set-deseos", o:["Rosa"], nombre:"Set de deseos · 10 piezas, rosa", precio:60, cat:"Deseos", foto:false, desc:"10 velitas de deseos (rosa), sin caja."},
+  {id:"set-deseos-rojo", de:"set-deseos", o:["Rojo"], nombre:"Set de deseos · 10 piezas, rojo", precio:60, cat:"Deseos", foto:false, desc:"10 velitas de deseos (rojo), sin caja."},
+  {id:"set-deseos-verde", de:"set-deseos", o:["Verde"], nombre:"Set de deseos · 10 piezas, verde", precio:60, cat:"Deseos", foto:false, desc:"10 velitas de deseos (verde), sin caja."},
+  {id:"set-deseos-multicolor", de:"set-deseos", o:["Multicolor"], nombre:"Set de deseos · 10 piezas, multicolor", precio:65, cat:"Deseos", foto:false, desc:"10 velitas de deseos (multicolor), sin caja."},
   {id:"corona", nombre:"Adviento", precio:550, cat:"Coronas", nav:true, max:1, desc:"Corona de Adviento con cuatro velas de ángel: tres moradas y una rosa."}
 ];
 
@@ -269,11 +281,12 @@ function pintarGrid(){
   const lista = PRODUCTOS.filter(p => p.cat!=="Modelo" && !p.de && (filtro==="Todo" || (filtro==="Navidad" ? p.nav : p.cat===filtro)));
   $("#grid").innerHTML = lista.map(p => `
     <article class="prod">
-      <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : `<img src="img/${p.id}.jpg" alt="${p.nombre}" loading="lazy">`}${p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav ? '<span class="tag">Navidad</span>' : ""}</div>
+      <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : `<img src="img/${p.id}.jpg" alt="${p.nombre}" loading="lazy">`}${p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav ? '<span class="tag">Navidad</span>' : ""}</div>
       <h3>${p.nombre}</h3>
       <p class="desc">${p.desc}</p>
-      ${p.opciones ? opcionesHTML(p) : ""}
-      <div class="pie"><span class="precio" data-pp="${p.id}">${precioTxt(p.opciones ? byId[selVar(p)] : p)}</span><div data-acc="${p.opciones ? selVar(p) : p.id}">${accion(p.opciones ? selVar(p) : p.id)}</div></div>
+      <div class="pie">${p.opciones
+        ? `<span class="precio">Desde ${mxn(Math.min(...hijos(p.id).map(h => h.precio)))}</span><button class="add" data-opc="${p.id}">Elegir</button>`
+        : `<span class="precio">${precioTxt(p)}</span><div data-acc="${p.id}">${accion(p.id)}</div>`}</div>
     </article>`).join("");
 }
 /* Opciones (figura, piezas, color): cada combinación es su propio producto en el pedido */
@@ -285,14 +298,29 @@ function opcionesHTML(p){
   const e = eleccion(p);
   return p.opciones.map(([t, vals], i) => `<div class="opciones" role="group" aria-label="${t}"><span class="op-tit">${t}</span>${vals.map(v => `<button type="button" class="op" data-padre="${p.id}" data-i="${i}" data-v="${v}" aria-pressed="${v === e[i]}">${v}</button>`).join("")}</div>`).join("");
 }
+let opcPadre = null, opcFoco = null;
+function pintarOpc(){
+  const p = byId[opcPadre], id = selVar(p), h = byId[id];
+  $("#opc-cuerpo").innerHTML = `
+    ${p.etiqueta ? `<span class="kicker">${p.etiqueta}</span>` : ""}
+    <h3 id="opc-titulo">${p.nombre}</h3>
+    <p class="desc">${p.desc}</p>
+    ${opcionesHTML(p)}
+    <div class="opc-pie"><span class="precio">${mxn(h.precio)}</span>
+      <button class="cta" data-opc-add="${id}">${pedido[id] ? "Agregar otra" : "Agregar a mi pedido"}</button></div>
+    ${pedido[id] ? `<p class="opc-ya">Llevas ${pedido[id]} de ${h.o.join(" · ").toLowerCase()}. Puedes elegir otro color y agregarlo también.</p>` : `<p class="opc-ya">Puedes agregar varios colores: cada uno va por separado en tu pedido.</p>`}`;
+}
+function abrirOpc(pid){ opcPadre = pid; opcFoco = document.activeElement; pintarOpc(); document.body.classList.add("opc-on"); $("#opc").setAttribute("aria-hidden","false"); $("#opc-cerrar").focus(); }
+function cerrarOpc(){ document.body.classList.remove("opc-on"); $("#opc").setAttribute("aria-hidden","true"); opcFoco && opcFoco.focus(); }
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-padre]"); if (!b) return;
-  const p = byId[b.dataset.padre]; const sel = [...eleccion(p)]; sel[+b.dataset.i] = b.dataset.v; elegida[p.id] = sel;
-  b.parentElement.querySelectorAll("[data-padre]").forEach(x => x.setAttribute("aria-pressed", x === b));
-  const id = selVar(p), card = b.closest("article");
-  const pr = card.querySelector(`[data-pp="${p.id}"]`); if (pr) pr.textContent = precioTxt(byId[id]);
-  const acc = card.querySelector("[data-acc]"); acc.dataset.acc = id; acc.innerHTML = accion(id);
+  const o = e.target.closest("[data-opc]"); if (o) { abrirOpc(o.dataset.opc); return; }
+  const b = e.target.closest("[data-padre]");
+  if (b) { const p = byId[b.dataset.padre], sel = [...eleccion(p)]; sel[+b.dataset.i] = b.dataset.v; elegida[p.id] = sel; pintarOpc(); const f = $(`#opc [data-padre][data-i="${b.dataset.i}"][data-v="${CSS.escape(b.dataset.v)}"]`); f && f.focus(); return; }
+  const a = e.target.closest("[data-opc-add]");
+  if (a) { agregar(a.dataset.opcAdd); pintarOpc(); const c = $("#opc [data-opc-add]"); c && c.focus(); }
 });
+$("#opc-cerrar").onclick = cerrarOpc; $("#opc-velo").onclick = cerrarOpc;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("opc-on")) cerrarOpc(); });
 $("#filtros").addEventListener("click", e => {
   const b = e.target.closest("[data-f]"); if(!b) return;
   filtro = b.dataset.f; pintarFiltros(); pintarGrid();
