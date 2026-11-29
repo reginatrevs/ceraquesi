@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261129c">
+<link rel="stylesheet" href="css/estilos.css?v=20261129d">
 </head>
 <body>
 
@@ -174,7 +174,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/comun.js?v=20261129c"></script>
+<script src="js/comun.js?v=20261129d"></script>
 <script>
 /* nombre: el nombre bonito.  desc: lo que lleva (también le llega así a tu mamá en el correo).  max: piezas disponibles (si hay límite). */
 const PRODUCTOS = [
@@ -197,13 +197,20 @@ const PRODUCTOS = [
   {id:"detallito-borreguito", nombre:"Detallito Borreguito", precio:120, cat:"Detallitos", foto:false, desc:"Vela de borreguito lista para regalar."},
   {id:"detallito-reno", nombre:"Detallito Reno", precio:105, cat:"Detallitos", nav:true, foto:false, desc:"Vela de reno 2D lista para regalar."},
   {id:"detallito-copito", nombre:"Detallito Copito", precio:105, cat:"Detallitos", nav:true, foto:false, desc:"Vela de copo de nieve lista para regalar."},
-  {id:"detallito-figura", nombre:"Detallito figura 2D", precio:80, cat:"Detallitos", foto:false, desc:"Una vela de figura 2D lista para regalar. Te preguntamos cuál prefieres."},
+  {id:"detallito-figura", nombre:"Detallito figura 2D", precio:80, cat:"Detallitos", foto:false, desc:"Una vela de figura 2D lista para regalar.", opciones:[["Figura",["Pino","Galleta de jengibre","Reno"]]]},
+  {id:"detallito-figura-pino", de:"detallito-figura", o:["Pino"], nombre:"Detallito figura 2D · Pino", precio:80, cat:"Detallitos", foto:false, desc:"Vela de pino 2D lista para regalar."},
+  {id:"detallito-figura-jengibre", de:"detallito-figura", o:["Galleta de jengibre"], nombre:"Detallito figura 2D · Galleta de jengibre", precio:80, cat:"Detallitos", foto:false, desc:"Vela de galleta de jengibre 2D lista para regalar."},
+  {id:"detallito-figura-reno", de:"detallito-figura", o:["Reno"], nombre:"Detallito figura 2D · Reno", precio:80, cat:"Detallitos", foto:false, desc:"Vela de reno 2D lista para regalar."},
   {id:"detallito-box-trio", nombre:"Box Trío navideño", precio:180, cat:"Detallitos", nav:true, foto:false, desc:"Cajita con tres velas navideñas."},
   {id:"postal-2d", nombre:"Postal 2D", precio:70, cat:"Postales", nav:true, foto:false, desc:"Postal con una vela de figura 2D."},
   {id:"postal-deseos", nombre:"Postal Deseos", precio:40, cat:"Postales", foto:false, desc:"Postal con velitas de deseos."},
-  {id:"deseos-3", nombre:"Deseos 3 piezas", precio:65, cat:"Deseos", foto:false, desc:"Set de 3 velitas de deseos."},
-  {id:"deseos-5", nombre:"Deseos 5 piezas", precio:115, cat:"Deseos", foto:false, desc:"Set de 5 velitas de deseos."},
-  {id:"deseos-10", nombre:"Deseos 10 piezas", precio:175, cat:"Deseos", foto:false, desc:"Set de 10 velitas de deseos."},
+  {id:"caja-deseos", nombre:"Caja de deseos", precio:100, cat:"Deseos", foto:false, desc:"Velitas de deseos en caja con listón, papel china decorado y sticker.", opciones:[["Piezas",["5","10"]],["Color",["Blanco","1 color","Diferentes colores"]]]},
+  {id:"caja-deseos-5-blanco", de:"caja-deseos", o:["5","Blanco"], nombre:"Caja de deseos · 5 piezas, blanco", precio:100, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (blanco), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-5-1color", de:"caja-deseos", o:["5","1 color"], nombre:"Caja de deseos · 5 piezas, 1 color", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (1 color), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-5-colores", de:"caja-deseos", o:["5","Diferentes colores"], nombre:"Caja de deseos · 5 piezas, diferentes colores", precio:140, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (diferentes colores), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-10-blanco", de:"caja-deseos", o:["10","Blanco"], nombre:"Caja de deseos · 10 piezas, blanco", precio:160, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (blanco), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-10-1color", de:"caja-deseos", o:["10","1 color"], nombre:"Caja de deseos · 10 piezas, 1 color", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (1 color), listón, papel china decorado y sticker."},
+  {id:"caja-deseos-10-colores", de:"caja-deseos", o:["10","Diferentes colores"], nombre:"Caja de deseos · 10 piezas, diferentes colores", precio:200, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (diferentes colores), listón, papel china decorado y sticker."},
   {id:"corona", nombre:"Adviento", precio:550, cat:"Coronas", nav:true, max:1, desc:"Corona de Adviento con cuatro velas de ángel: tres moradas y una rosa."}
 ];
 
@@ -215,6 +222,7 @@ document.querySelectorAll("[data-precio]").forEach(el => el.textContent = mxn(by
 /* ----- Pedido (se guarda en el navegador) ----- */
 let pedido = {};
 try { pedido = JSON.parse(localStorage.getItem("pedido") || "{}"); } catch(e) {}
+Object.keys(pedido).forEach(id => { if (!byId[id] || byId[id].opciones) delete pedido[id]; });
 const guardar = () => { try { localStorage.setItem("pedido", JSON.stringify(pedido)); } catch(e) {} };
 const totalPiezas = () => Object.values(pedido).reduce((a,b) => a+b, 0);
 const precioTxt = p => p.precio ? mxn(p.precio) : "Precio por confirmar";
@@ -254,15 +262,33 @@ function pintarFiltros(){
   $("#filtros").innerHTML = filtros.map(f => `<button aria-pressed="${f===filtro}" data-f="${f}">${f}</button>`).join("");
 }
 function pintarGrid(){
-  const lista = PRODUCTOS.filter(p => p.cat!=="Modelo" && (filtro==="Todo" || (filtro==="Navidad" ? p.nav : p.cat===filtro)));
+  const lista = PRODUCTOS.filter(p => p.cat!=="Modelo" && !p.de && (filtro==="Todo" || (filtro==="Navidad" ? p.nav : p.cat===filtro)));
   $("#grid").innerHTML = lista.map(p => `
     <article class="prod">
       <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : `<img src="img/${p.id}.jpg" alt="${p.nombre}" loading="lazy">`}${p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav ? '<span class="tag">Navidad</span>' : ""}</div>
       <h3>${p.nombre}</h3>
       <p class="desc">${p.desc}</p>
-      <div class="pie"><span class="precio">${precioTxt(p)}</span><div data-acc="${p.id}">${accion(p.id)}</div></div>
+      ${p.opciones ? opcionesHTML(p) : ""}
+      <div class="pie"><span class="precio" data-pp="${p.id}">${precioTxt(p.opciones ? byId[selVar(p)] : p)}</span><div data-acc="${p.opciones ? selVar(p) : p.id}">${accion(p.opciones ? selVar(p) : p.id)}</div></div>
     </article>`).join("");
 }
+/* Opciones (figura, piezas, color): cada combinación es su propio producto en el pedido */
+const elegida = {};
+const hijos = id => PRODUCTOS.filter(x => x.de === id);
+const eleccion = p => elegida[p.id] || p.opciones.map(o => o[1][0]);
+const selVar = p => { const e = eleccion(p); return (hijos(p.id).find(h => h.o.every((v,i) => v === e[i])) || hijos(p.id)[0]).id; };
+function opcionesHTML(p){
+  const e = eleccion(p);
+  return p.opciones.map(([t, vals], i) => `<div class="opciones" role="group" aria-label="${t}"><span class="op-tit">${t}</span>${vals.map(v => `<button type="button" class="op" data-padre="${p.id}" data-i="${i}" data-v="${v}" aria-pressed="${v === e[i]}">${v}</button>`).join("")}</div>`).join("");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-padre]"); if (!b) return;
+  const p = byId[b.dataset.padre]; const sel = [...eleccion(p)]; sel[+b.dataset.i] = b.dataset.v; elegida[p.id] = sel;
+  b.parentElement.querySelectorAll("[data-padre]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const id = selVar(p), card = b.closest("article");
+  const pr = card.querySelector(`[data-pp="${p.id}"]`); if (pr) pr.textContent = precioTxt(byId[id]);
+  const acc = card.querySelector("[data-acc]"); acc.dataset.acc = id; acc.innerHTML = accion(id);
+});
 $("#filtros").addEventListener("click", e => {
   const b = e.target.closest("[data-f]"); if(!b) return;
   filtro = b.dataset.f; pintarFiltros(); pintarGrid();

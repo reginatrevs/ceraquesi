@@ -31,10 +31,9 @@ const MODELOS = [
   {grupo:"Calma y jardín", id:"m-mano-fatima", nombre:"Mano de Fátima", precio:60},
   {grupo:"Calma y jardín", id:"m-buda", nombre:"Buda", precio:40},
   {grupo:"Calma y jardín", id:"m-buda-elefante", nombre:"Buda elefante", precio:50},
-  {grupo:"Deseos", id:"m-deseos-5-color", nombre:"Deseos 5 piezas de color", precio:80},
-  {grupo:"Deseos", id:"m-deseos-5-blancas", nombre:"Deseos 5 piezas blancas", precio:60},
-  {grupo:"Deseos", id:"m-deseos-10-color", nombre:"Deseos 10 piezas de color", precio:140},
-  {grupo:"Deseos", id:"m-deseos-10-blancas", nombre:"Deseos 10 piezas blancas", precio:110},
+  {grupo:"Deseos", id:"m-deseos-blanco", padre:"Set de deseos", v:"Blanco", nombre:"Set de deseos · 10 piezas, blanco", precio:50},
+  {grupo:"Deseos", id:"m-deseos-1color", padre:"Set de deseos", v:"1 color", nombre:"Set de deseos · 10 piezas, 1 color", precio:60},
+  {grupo:"Deseos", id:"m-deseos-colores", padre:"Set de deseos", v:"Diferentes colores", nombre:"Set de deseos · 10 piezas, diferentes colores", precio:65},
 ];
 
 /* Talleres abiertos. Para abrir uno, pon la fecha (ej. "Sáb 6 dic, 11:00") y el precio.
