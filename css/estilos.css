@@ -526,3 +526,6 @@ body.opc-on .opc{transform:translate(-50%,-50%);opacity:1;visibility:visible}
   body.opc-on .opc{transform:translateY(0)}
   .opc-pie .cta{flex:1;text-align:center}
 }
+.opc-foto{margin:0 0 18px}
+.opc-foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--lino)}
+.opc-foto figcaption{font:12px/1.5 var(--mono);color:var(--suave);margin-top:8px}
