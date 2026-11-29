@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261129i">
+<link rel="stylesheet" href="css/estilos.css?v=20261129j">
 </head>
 <body>
 
@@ -75,7 +75,7 @@
   </div>
 </footer>
 
-<script src="js/comun.js?v=20261129i"></script>
+<script src="js/comun.js?v=20261129j"></script>
 
 <script>
 const ICONOS = {
@@ -110,7 +110,7 @@ function tarjetas(g){
       </article>`;
     }
     return `<article class="tarjeta">
-      ${m.foto ? `<div class="t-img"><img src="img/modelos/${m.id}.png" alt="${m.nombre}" loading="lazy"></div>` : ""}
+      ${m.foto ? `<div class="t-img${m.foto === "jpg" ? " foto" : ""}"><img src="img/modelos/${m.id}.${m.foto === "jpg" ? "jpg" : "png"}" alt="${m.nombre}" loading="lazy"></div>` : ""}
       <h3>${m.nombre}</h3>
       <span class="precio">${mxn(m.precio)}</span>
       <div data-acc="${m.id}">${accion(m.id)}</div>
