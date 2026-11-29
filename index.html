@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261129g">
+<link rel="stylesheet" href="css/estilos.css?v=20261129h">
 </head>
 <body>
 
@@ -179,7 +179,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/comun.js?v=20261129g"></script>
+<script src="js/comun.js?v=20261129h"></script>
 <script>
 /* nombre: el nombre bonito.  desc: lo que lleva (también le llega así a tu mamá en el correo).  max: piezas disponibles (si hay límite). */
 const PRODUCTOS = [
@@ -281,7 +281,7 @@ function pintarGrid(){
   const lista = PRODUCTOS.filter(p => p.cat!=="Modelo" && !p.de && (filtro==="Todo" || (filtro==="Navidad" ? p.nav : p.cat===filtro)));
   $("#grid").innerHTML = lista.map(p => `
     <article class="prod">
-      <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : `<img src="img/${p.id}.jpg" alt="${p.nombre}" loading="lazy">`}${p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav ? '<span class="tag">Navidad</span>' : ""}</div>
+      <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : `<img src="${p.img || `img/${p.id}.jpg`}" alt="${p.nombre}" loading="lazy">`}${p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav ? '<span class="tag">Navidad</span>' : ""}</div>
       <h3>${p.nombre}</h3>
       <p class="desc">${p.desc}</p>
       <div class="pie">${p.opciones
@@ -302,6 +302,7 @@ let opcPadre = null, opcFoco = null;
 function pintarOpc(){
   const p = byId[opcPadre], id = selVar(p), h = byId[id];
   $("#opc-cuerpo").innerHTML = `
+    ${fotoOpc(p, h)}
     ${p.etiqueta ? `<span class="kicker">${p.etiqueta}</span>` : ""}
     <h3 id="opc-titulo">${p.nombre}</h3>
     <p class="desc">${p.desc}</p>
@@ -309,6 +310,12 @@ function pintarOpc(){
     <div class="opc-pie"><span class="precio">${mxn(h.precio)}</span>
       <button class="cta" data-opc-add="${id}">${pedido[id] ? "Agregar otra" : "Agregar a mi pedido"}</button></div>
     ${pedido[id] ? `<p class="opc-ya">Llevas ${pedido[id]} de ${h.o.join(" · ").toLowerCase()}. Puedes elegir otro color y agregarlo también.</p>` : `<p class="opc-ya">Puedes agregar varios colores: cada uno va por separado en tu pedido.</p>`}`;
+}
+/* Foto en la ventana de opciones: la de la opción elegida; si esa opción no tiene foto, la del producto con una nota */
+function fotoOpc(p, h){
+  const src = h.img || p.img; if (!src) return "";
+  const ref = !h.img;
+  return `<figure class="opc-foto"><img src="${src}" alt="${h.nombre}">${ref ? `<figcaption>Foto de referencia: tu pedido será en el color que elegiste.</figcaption>` : ""}</figure>`;
 }
 function abrirOpc(pid){ opcPadre = pid; opcFoco = document.activeElement; pintarOpc(); document.body.classList.add("opc-on"); $("#opc").setAttribute("aria-hidden","false"); $("#opc-cerrar").focus(); }
 function cerrarOpc(){ document.body.classList.remove("opc-on"); $("#opc").setAttribute("aria-hidden","true"); opcFoco && opcFoco.focus(); }
