@@ -200,28 +200,28 @@ const PRODUCTOS = [
   {id:"base-copito", nombre:"Copito", precio:105, cat:"Bases", nav:true, desc:"Vela de copo de nieve sobre base de madera de pino."},
   {id:"base-pinita", nombre:"Piñita", precio:115, cat:"Bases", nav:true, desc:"Vela de piña navideña sobre base de madera de pino."},
   {id:"detallito-borreguito", nombre:"Detallito Borreguito", precio:120, cat:"Detallitos", desc:"Vela de borreguito en bolsita de regalo con ventana y moño."},
-  {id:"detallito-reno", nombre:"Detallito Reno", precio:105, cat:"Detallitos", nav:true, foto:false, desc:"Vela de reno 2D lista para regalar."},
+  {id:"detallito-reno", oculto:true, nombre:"Detallito Reno", precio:105, cat:"Detallitos", nav:true, foto:false, desc:"Vela de reno 2D lista para regalar."},
   {id:"detallito-copito", nombre:"Detallito Copito", precio:105, cat:"Detallitos", nav:true, desc:"Vela de copo de nieve en cajita navideña con moño."},
   {id:"detallito-figura", nombre:"Detallito figura 2D", precio:80, cat:"Detallitos", ejemplo:true, nota:"Foto de ejemplo con la figura de pino: tu detallito llevará la figura que elegiste.", desc:"Una vela de figura 2D en cajita navideña con ventana.", opciones:[["Figura",["Pino","Galleta de jengibre","Reno"]]]},
   {id:"detallito-figura-pino", de:"detallito-figura", o:["Pino"], nombre:"Detallito figura 2D · Pino", precio:80, cat:"Detallitos", img:"img/detallito-figura.jpg", desc:"Vela de pino 2D lista para regalar."},
   {id:"detallito-figura-jengibre", de:"detallito-figura", o:["Galleta de jengibre"], nombre:"Detallito figura 2D · Galleta de jengibre", precio:80, cat:"Detallitos", foto:false, desc:"Vela de galleta de jengibre 2D lista para regalar."},
   {id:"detallito-figura-reno", de:"detallito-figura", o:["Reno"], nombre:"Detallito figura 2D · Reno", precio:80, cat:"Detallitos", foto:false, desc:"Vela de reno 2D lista para regalar."},
-  {id:"detallito-box-trio", nombre:"Box Trío navideño", precio:180, cat:"Detallitos", nav:true, foto:false, desc:"Cajita con tres velas navideñas."},
-  {id:"postal-2d", nombre:"Postal 2D", precio:70, cat:"Postales", nav:true, foto:false, desc:"Postal con una vela de figura 2D."},
-  {id:"postal-deseos", nombre:"Postal Deseos", precio:40, cat:"Postales", foto:false, desc:"Postal con velitas de deseos."},
-  {id:"caja-deseos-5p", nombre:"Caja de deseos · 5 piezas", precio:100, cat:"Deseos", foto:false, desc:"5 velitas de deseos en caja de regalo con listón, papel china decorado y sticker.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
+  {id:"detallito-box-trio", oculto:true, nombre:"Box Trío navideño", precio:180, cat:"Detallitos", nav:true, foto:false, desc:"Cajita con tres velas navideñas."},
+  {id:"postal-2d", oculto:true, nombre:"Postal 2D", precio:70, cat:"Postales", nav:true, foto:false, desc:"Postal con una vela de figura 2D."},
+  {id:"postal-deseos", oculto:true, nombre:"Postal Deseos", precio:40, cat:"Postales", foto:false, desc:"Postal con velitas de deseos."},
+  {id:"caja-deseos-5p", oculto:true, nombre:"Caja de deseos · 5 piezas", precio:100, cat:"Deseos", foto:false, desc:"5 velitas de deseos en caja de regalo con listón, papel china decorado y sticker.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
   {id:"caja-deseos-5-blanco", de:"caja-deseos-5p", o:["Blanco"], nombre:"Caja de deseos · 5 piezas, blanco", precio:100, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (blanco), listón, papel china decorado y sticker."},
   {id:"caja-deseos-5-rosa", de:"caja-deseos-5p", o:["Rosa"], nombre:"Caja de deseos · 5 piezas, rosa", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (rosa), listón, papel china decorado y sticker."},
   {id:"caja-deseos-5-rojo", de:"caja-deseos-5p", o:["Rojo"], nombre:"Caja de deseos · 5 piezas, rojo", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (rojo), listón, papel china decorado y sticker."},
   {id:"caja-deseos-5-verde", de:"caja-deseos-5p", o:["Verde"], nombre:"Caja de deseos · 5 piezas, verde", precio:115, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (verde), listón, papel china decorado y sticker."},
   {id:"caja-deseos-5-multicolor", de:"caja-deseos-5p", o:["Multicolor"], nombre:"Caja de deseos · 5 piezas, multicolor", precio:140, cat:"Deseos", foto:false, desc:"Caja con 5 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
-  {id:"caja-deseos-10p", nombre:"Caja de deseos · 10 piezas", precio:160, cat:"Deseos", foto:false, desc:"10 velitas de deseos en caja de regalo con listón, papel china decorado y sticker.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
+  {id:"caja-deseos-10p", oculto:true, nombre:"Caja de deseos · 10 piezas", precio:160, cat:"Deseos", foto:false, desc:"10 velitas de deseos en caja de regalo con listón, papel china decorado y sticker.", etiqueta:"Con caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
   {id:"caja-deseos-10-blanco", de:"caja-deseos-10p", o:["Blanco"], nombre:"Caja de deseos · 10 piezas, blanco", precio:160, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (blanco), listón, papel china decorado y sticker."},
   {id:"caja-deseos-10-rosa", de:"caja-deseos-10p", o:["Rosa"], nombre:"Caja de deseos · 10 piezas, rosa", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (rosa), listón, papel china decorado y sticker."},
   {id:"caja-deseos-10-rojo", de:"caja-deseos-10p", o:["Rojo"], nombre:"Caja de deseos · 10 piezas, rojo", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (rojo), listón, papel china decorado y sticker."},
   {id:"caja-deseos-10-verde", de:"caja-deseos-10p", o:["Verde"], nombre:"Caja de deseos · 10 piezas, verde", precio:175, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (verde), listón, papel china decorado y sticker."},
   {id:"caja-deseos-10-multicolor", de:"caja-deseos-10p", o:["Multicolor"], nombre:"Caja de deseos · 10 piezas, multicolor", precio:200, cat:"Deseos", foto:false, desc:"Caja con 10 velitas de deseos (multicolor), listón, papel china decorado y sticker."},
-  {id:"set-deseos", nombre:"Set de deseos · 10 piezas", precio:50, cat:"Deseos", foto:false, desc:"Solo las velitas, sin caja: 10 piezas.", etiqueta:"Sin caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
+  {id:"set-deseos", oculto:true, nombre:"Set de deseos · 10 piezas", precio:50, cat:"Deseos", foto:false, desc:"Solo las velitas, sin caja: 10 piezas.", etiqueta:"Sin caja", opciones:[["Color",["Blanco","Rosa","Rojo","Verde","Multicolor"]]]},
   {id:"set-deseos-blanco", de:"set-deseos", o:["Blanco"], nombre:"Set de deseos · 10 piezas, blanco", precio:50, cat:"Deseos", foto:false, desc:"10 velitas de deseos (blanco), sin caja."},
   {id:"set-deseos-rosa", de:"set-deseos", o:["Rosa"], nombre:"Set de deseos · 10 piezas, rosa", precio:60, cat:"Deseos", foto:false, desc:"10 velitas de deseos (rosa), sin caja."},
   {id:"set-deseos-rojo", de:"set-deseos", o:["Rojo"], nombre:"Set de deseos · 10 piezas, rojo", precio:60, cat:"Deseos", foto:false, desc:"10 velitas de deseos (rojo), sin caja."},
@@ -275,10 +275,12 @@ function pintarContador(){ $("#contador").textContent = totalPiezas(); }
 const filtros = ["Todo","Navidad","Bases","Bandejas","Vasos","Platos","Detallitos","Deseos","Postales","Coronas"];
 let filtro = "Todo";
 function pintarFiltros(){
-  $("#filtros").innerHTML = filtros.map(f => `<button aria-pressed="${f===filtro}" data-f="${f}">${f}</button>`).join("");
+  const conProductos = f => f==="Todo" || PRODUCTOS.some(p => p.cat!=="Modelo" && !p.de && !p.oculto && (f==="Navidad" ? p.nav : p.cat===f));
+  $("#filtros").innerHTML = filtros.filter(conProductos).map(f => `<button aria-pressed="${f===filtro}" data-f="${f}">${f}</button>`).join("");
 }
 function pintarGrid(){
-  const lista = PRODUCTOS.filter(p => p.cat!=="Modelo" && !p.de && (filtro==="Todo" || (filtro==="Navidad" ? p.nav : p.cat===filtro)));
+  const visible = p => p.cat!=="Modelo" && !p.de && !p.oculto;
+  const lista = PRODUCTOS.filter(p => visible(p) && (filtro==="Todo" || (filtro==="Navidad" ? p.nav : p.cat===filtro)));
   $("#grid").innerHTML = lista.map(p => `
     <article class="prod">
       <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : `<img src="${p.img || `img/${p.id}.jpg`}" alt="${p.nombre}" loading="lazy">`}${p.ejemplo ? `<span class="tag">Foto de ejemplo</span>` : p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav ? '<span class="tag">Navidad</span>' : ""}</div>
