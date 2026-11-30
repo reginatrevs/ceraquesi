@@ -577,3 +577,6 @@ body.opc-on .opc{transform:translate(-50%,-50%);opacity:1;visibility:visible}
 .nota-paq{margin-top:22px;font-size:14px;color:var(--suave);max-width:720px}
 @media (max-width:1000px){.paquetes{grid-template-columns:1fr}}
 @media (max-width:600px){.paquete{grid-template-columns:1fr}.paq-foto{aspect-ratio:4/3}.paquete .cta{align-self:stretch;text-align:center}}
+/* Empresas: título más corto */
+.hero.sub.izq.emp-hero h1{max-width:16ch}
+@media (max-width:760px){.hero.sub.izq.emp-hero h1{font-size:44px}}
