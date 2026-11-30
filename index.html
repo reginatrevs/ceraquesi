@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cera que sí · Velas de cera de soya hechas a mano</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Velas de cera de soya hechas a mano. Colección navideña: coronas, platos, vasos y bases decoradas. Pedidos para regalo, eventos y empresas.">
 <link rel="canonical" href="https://ceraquesi.com.mx/">
 <meta property="og:title" content="Cera que sí · Colección navideña">
@@ -14,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261130c">
+<link rel="stylesheet" href="css/estilos.css?v=20261130d">
 </head>
 <body>
 
@@ -55,8 +58,9 @@
     <div class="wrap">
       <h2>Hechas en casa, <i>una por una.</i></h2>
       <div>
-        <p>Usamos cera de soya: es de origen vegetal y se consume lento y parejo. Cada vela se vacía a mano, se deja reposar y se decora pieza por pieza, así que ninguna sale idéntica a otra.</p>
-        <p>Las hacemos para regalar, para decorar la mesa de las fiestas o para encenderlas en las noches frías de diciembre.</p>
+        <p>Todo comienza con la cera de soya, de origen vegetal, que elegimos por su quemado lento y uniforme.</p>
+        <p>Cada vela lleva su propio proceso. Vertemos la cera a mano, esperamos a que tome forma y cuidamos cada uno de sus acabados. Nos gusta pensar que esas pequeñas diferencias entre una pieza y otra son parte de lo que las hace únicas.</p>
+        <p>Al final, son velas hechas para formar parte de tu casa, sobre la mesa en Navidad, junto a tus decoraciones favoritas o encendidas durante una tarde tranquila de diciembre.</p>
       </div>
     </div>
   </section>
@@ -109,9 +113,9 @@
       <div>
         <p class="kicker">Pieza única</p>
         <h2>Corona de Adviento</h2>
-        <p>Cuatro velas de cera de soya en forma de ángel, tres moradas y una rosa, sobre una corona de follaje color ciruela con piñas y esferas doradas. Para encender una cada domingo de Adviento, o como centro de mesa para la cena. Solo tenemos una.</p>
+        <p>Cuatro velas de cera de soya en forma de ángel, tres moradas y una rosa, sobre una corona de follaje color ciruela con piñas y esferas doradas. Para encender una cada domingo de Adviento, o como centro de mesa para la cena.</p>
         <span class="precio" data-precio="corona"></span>
-        <button class="cta" data-add="corona">Agregar a mi pedido</button>
+        <button class="cta agotado" type="button" disabled>Agotado</button>
       </div>
       <img class="img-corona" src="img/corona-destacada.png" alt="Corona de Adviento con cuatro velas de ángel, tres moradas y una rosa" loading="lazy">
     </div>
@@ -184,7 +188,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/comun.js?v=20261130c"></script>
+<script src="js/comun.js?v=20261130d"></script>
 <script>
 /* nombre: el nombre bonito.  desc: lo que lleva (también le llega así a tu mamá en el correo).  max: piezas disponibles (si hay límite). */
 const PRODUCTOS = [
@@ -233,7 +237,7 @@ const PRODUCTOS = [
   {id:"set-deseos-rojo", de:"set-deseos", o:["Rojo"], nombre:"Set de deseos · 10 piezas, rojo", precio:60, cat:"Deseos", foto:false, desc:"10 velitas de deseos (rojo), sin caja."},
   {id:"set-deseos-verde", de:"set-deseos", o:["Verde"], nombre:"Set de deseos · 10 piezas, verde", precio:60, cat:"Deseos", foto:false, desc:"10 velitas de deseos (verde), sin caja."},
   {id:"set-deseos-multicolor", img:"img/deseos/10-multicolor.jpg", de:"set-deseos", o:["Multicolor"], nombre:"Set de deseos · 10 piezas, multicolor", precio:65, cat:"Deseos", desc:"10 velitas de deseos (multicolor), sin caja."},
-  {id:"corona", nombre:"Adviento", precio:550, cat:"Coronas", nav:true, max:1, desc:"Corona de Adviento con cuatro velas de ángel: tres moradas y una rosa."}
+  {id:"corona", agotado:true, nombre:"Adviento", precio:550, cat:"Coronas", nav:true, max:1, desc:"Corona de Adviento con cuatro velas de ángel: tres moradas y una rosa."}
 ];
 
 MODELOS.forEach(m => PRODUCTOS.push({id:m.id, nombre:m.nombre, precio:m.precio, cat:"Modelo", foto:!!m.foto, img:m.foto ? `img/modelos/${m.id}.${m.foto === "jpg" ? "jpg" : "png"}` : null, desc:"Vela suelta, sin empaque."}));
@@ -244,7 +248,7 @@ document.querySelectorAll("[data-precio]").forEach(el => el.textContent = mxn(by
 /* ----- Pedido (se guarda en el navegador) ----- */
 let pedido = {};
 try { pedido = JSON.parse(localStorage.getItem("pedido") || "{}"); } catch(e) {}
-Object.keys(pedido).forEach(id => { if (!byId[id] || byId[id].opciones) delete pedido[id]; });
+Object.keys(pedido).forEach(id => { if (!byId[id] || byId[id].opciones || byId[id].agotado) delete pedido[id]; });
 const guardar = () => { try { localStorage.setItem("pedido", JSON.stringify(pedido)); } catch(e) {} };
 const totalPiezas = () => Object.values(pedido).reduce((a,b) => a+b, 0);
 const precioTxt = p => p.precio ? mxn(p.precio) : "Precio por confirmar";
@@ -298,7 +302,9 @@ function pintarGrid(){
       <div class="foto${p.foto===false ? " sin" : ""}">${p.foto===false ? `<span>${p.nombre}</span><small>Foto próximamente</small>` : (p.fotos ? `<img src="${p.fotos[0]}" alt="${p.nombre}" loading="lazy"><img class="f2" src="${p.fotos[1]}" alt="${p.nombre}, otra vista" loading="lazy"><button type="button" class="ver-otra" aria-label="Ver otra foto de ${p.nombre}"></button><span class="puntos" aria-hidden="true"><i></i><i></i></span>` : `<img src="${p.img || `img/${p.id}.jpg`}" alt="${p.nombre}" loading="lazy">`)}${p.ejemplo ? `<span class="tag">Foto de ejemplo</span>` : p.etiqueta ? `<span class="tag">${p.etiqueta}</span>` : p.max === 1 ? '<span class="tag">Pieza única</span>' : p.nav && p.an ? '<span class="tag">Navidad y Año Nuevo</span>' : p.an ? '<span class="tag">Año Nuevo</span>' : p.nav ? '<span class="tag">Navidad</span>' : p.an ? '<span class="tag">Año Nuevo</span>' : ""}</div>
       <h3>${p.nombre}</h3>
       <p class="desc">${p.desc}</p>
-      <div class="pie">${p.pronto
+      <div class="pie">${p.agotado
+        ? `<span class="precio">${mxn(p.precio)}</span><button class="add agotado" type="button" disabled>Agotado</button>`
+        : p.pronto
         ? `<div class="pronto-box"><button class="add pronto" type="button" disabled>Pronto</button><span class="pronto-fecha">${p.pronto}</span></div>`
         : p.opciones
         ? `<span class="precio">Desde ${mxn(Math.min(...hijos(p.id).map(h => h.precio)))}</span><button class="add" data-opc="${p.id}">Elegir</button>`

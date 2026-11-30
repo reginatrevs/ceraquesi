@@ -582,3 +582,6 @@ body.opc-on .opc{transform:translate(-50%,-50%);opacity:1;visibility:visible}
 @media (max-width:760px){.hero.sub.izq.emp-hero h1{font-size:44px}}
 .mayoreo-sec .mayoreo{margin-top:0}
 .mayoreo-sec{padding:0 0 8px}
+/* Agotado */
+.add.agotado,.cta.agotado{background:transparent;color:var(--suave);border:1px solid rgba(58,42,34,.35);cursor:default}
+.destacado .cta.agotado{color:var(--cera);border-color:rgba(237,230,216,.5);opacity:.85}
