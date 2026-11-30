@@ -548,3 +548,32 @@ body.opc-on .opc{transform:translate(-50%,-50%);opacity:1;visibility:visible}
 .pronto-box{display:flex;flex-direction:column;gap:8px;width:100%}
 .pronto-box .add.pronto{width:100%}
 .pronto-fecha{font:12px/1.4 var(--mono);color:var(--suave);text-align:center}
+/* Paquetes para empresas */
+.desc-niveles{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 28px}
+.desc-niveles span{padding:10px 16px;border-radius:999px;background:var(--lino);font-size:14px;color:var(--nogal)}
+.desc-niveles b{font-weight:600;margin-right:6px}
+.paquetes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.paquete{display:grid;grid-template-columns:200px 1fr;gap:22px;background:var(--lino);border-radius:20px;padding:18px}
+.paq-foto{border-radius:14px;overflow:hidden;background:var(--cera);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
+.paq-foto img{width:100%;height:100%;object-fit:cover}
+.paq-ico svg{width:56px;height:56px;fill:none;stroke:var(--nogal);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.paq-cuerpo{display:flex;flex-direction:column;gap:12px;min-width:0}
+.paq-cuerpo h3{font-size:30px;line-height:1}
+.paq-cuerpo .desc{color:var(--suave);font-size:14.5px;margin:0}
+.paq-fila{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.paq-cant{display:flex;align-items:center;gap:10px;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.paq-cant .paso-q input{width:52px}
+.paq-logo{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--nogal)}
+.paq-logo input{width:18px;height:18px;accent-color:var(--nogal)}
+.paq-precio{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;font-family:var(--mono)}
+.paq-precio b{font-size:22px;font-weight:400;color:var(--nogal)}
+.paq-precio small{font-size:12px;color:var(--suave)}
+.paq-precio .antes{text-decoration:line-through;color:var(--suave);font-size:14px}
+.pill-desc{background:var(--nogal);color:var(--cera);border-radius:999px;padding:3px 9px;font-size:12px}
+.paq-total{margin:2px 0 0;font-size:14px;color:var(--nogal)}
+.paq-total b{font:16px var(--mono)}
+.paq-falta{margin:2px 0 0;font-size:13px;color:var(--oxido)}
+.paquete .cta{align-self:flex-start;margin-top:4px}
+.nota-paq{margin-top:22px;font-size:14px;color:var(--suave);max-width:720px}
+@media (max-width:1000px){.paquetes{grid-template-columns:1fr}}
+@media (max-width:600px){.paquete{grid-template-columns:1fr}.paq-foto{aspect-ratio:4/3}.paquete .cta{align-self:stretch;text-align:center}}
