@@ -14,11 +14,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261130b">
+<link rel="stylesheet" href="css/estilos.css?v=20261130c">
 </head>
 <body>
 
-<div class="aviso">Ya puedes hacer tu pedido navideño. <a href="index.html#catalogo">Ver colección</a></div>
+<div class="aviso">Regalos de Navidad hechos a mano. <a href="index.html#catalogo">Ver regalos</a></div>
 
 <header class="nav">
   <div class="wrap">
@@ -61,23 +61,8 @@
     </div>
   </section>
 
-  <section class="catalogo" id="catalogo">
+  <section class="mayoreo-sec">
     <div class="wrap">
-      <div class="cat-head">
-        <div class="cat-tit"><h2>Sets de velas</h2><p class="cat-sub" id="cat-sub">Listas para regalar: en base de madera, bandeja, vaso, plato o cajita.</p></div>
-        <div class="filtros" role="group" aria-label="Filtrar catálogo" id="filtros"></div>
-        <div class="vista" role="group" aria-label="Cómo ver el catálogo">
-          <button type="button" data-vista="2" aria-pressed="true" aria-label="Dos por fila"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg></button>
-          <button type="button" data-vista="1" aria-pressed="false" aria-label="Una por fila"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="7" rx="1.5"/><rect x="2" y="11" width="16" height="7" rx="1.5"/></svg></button>
-        </div>
-      </div>
-      <div class="grid" id="grid"></div>
-
-      <a class="sueltas-cta" href="velas.html">
-        <span><span class="kicker">Un pequeño detalle, a tu manera</span><b>Velas individuales</b><span class="t">Ángeles, renos, pinitos, nochebuenas, Budas y velitas de deseos. Figuras hechas a mano para regalar, decorar o encontrar ese rincón especial en casa.</span></span>
-        <span class="btn-sec">Ver velas individuales</span>
-      </a>
-
       <div class="mayoreo" id="mayoreo">
         <div>
           <p class="kicker">Eventos y empresas</p>
@@ -96,6 +81,26 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="catalogo" id="catalogo">
+    <div class="wrap">
+      <div class="cat-head">
+        <div class="cat-tit"><h2>Sets de velas</h2><p class="cat-sub" id="cat-sub">Listas para regalar: en base de madera, bandeja, vaso, plato o cajita.</p></div>
+        <div class="filtros" role="group" aria-label="Filtrar catálogo" id="filtros"></div>
+        <div class="vista" role="group" aria-label="Cómo ver el catálogo">
+          <button type="button" data-vista="2" aria-pressed="true" aria-label="Dos por fila"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg></button>
+          <button type="button" data-vista="1" aria-pressed="false" aria-label="Una por fila"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="7" rx="1.5"/><rect x="2" y="11" width="16" height="7" rx="1.5"/></svg></button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+
+      <a class="sueltas-cta" href="velas.html">
+        <span><span class="kicker">Un pequeño detalle, a tu manera</span><b>Velas individuales</b><span class="t">Ángeles, renos, pinitos, nochebuenas, Budas y velitas de deseos. Figuras hechas a mano para regalar, decorar o encontrar ese rincón especial en casa.</span></span>
+        <span class="btn-sec">Ver velas individuales</span>
+      </a>
+
     </div>
   </section>
 
@@ -179,7 +184,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/comun.js?v=20261130b"></script>
+<script src="js/comun.js?v=20261130c"></script>
 <script>
 /* nombre: el nombre bonito.  desc: lo que lleva (también le llega así a tu mamá en el correo).  max: piezas disponibles (si hay límite). */
 const PRODUCTOS = [
