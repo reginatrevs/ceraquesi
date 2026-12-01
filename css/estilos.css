@@ -683,11 +683,11 @@ footer .credito{margin:clamp(40px,6vw,64px) 0 0;font-size:17px;color:var(--lino)
 footer .credito a{color:#E2C7BC;text-underline-offset:4px}
 footer .credito a:hover{color:var(--cera)}
 footer .legal{margin-top:10px;font:12px/1.6 var(--mono);color:#8F8578}
-.pie-logo{display:block;justify-self:end;align-self:end;width:100%;max-width:620px;margin-bottom:-12px}
+.pie-logo{display:block;justify-self:end;align-self:end;width:100%;max-width:380px;margin-bottom:-6px}
 .pie-logo img{width:100%;height:auto;display:block}
 @media (max-width:860px){
   footer .wrap.pie{grid-template-columns:1fr;gap:40px}
-  .pie-logo{order:-1;justify-self:start;max-width:340px;margin:0}
+  .pie-logo{order:-1;justify-self:start;max-width:220px;margin:0}
   .pie-nav{gap:12px 36px;margin-top:40px}
 }
 /* Paquetes: nota de foto, color y personalización */
