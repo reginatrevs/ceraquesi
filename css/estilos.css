@@ -652,3 +652,5 @@ body.opc-on .opc{transform:translate(-50%,-50%);opacity:1;visibility:visible}
 /* Agotado */
 .add.agotado,.cta.agotado{background:transparent;color:var(--suave);border:1px solid rgba(58,42,34,.35);cursor:default}
 .destacado .cta.agotado{color:var(--cera);border-color:rgba(237,230,216,.5);opacity:.85}
+.paq-otra{align-self:center;margin-top:14px;background:none;border:0;padding:4px;font:14px var(--sans,inherit);color:var(--suave);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.paq-otra:hover{color:var(--nogal)}
