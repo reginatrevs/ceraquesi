@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261130f">
+<link rel="stylesheet" href="css/estilos.css?v=20261130i">
 </head>
 <body>
 
@@ -59,8 +59,8 @@
         <div>
           <h2>Paquetes para empresas</h2>
           <p class="intro-txt">Elige un paquete, la opción y cuántas piezas necesitas, y agrégalo a tu pedido. Si tienes otra idea, pídenos una cotización más abajo.</p>
+          <div class="paq-desc"><p class="paq-desc-tit">Descuento por volumen</p><div class="paq-desc-fila"><div><b>−15%</b><span>desde 20 piezas</span></div><div><b>−20%</b><span>desde 50 piezas</span></div></div></div>
         </div>
-        <div class="paq-niveles"><span class="paq-niv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="4" rx="1"/><path d="M5 13v7.5h14V13M12 9v11.5M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z"/></svg></span><div><b>Descuentos por volumen</b><span>15% a partir de 20 piezas</span><span>20% a partir de 50 piezas</span></div></div>
       </div>
             <div class="paquetes" id="lista-paquetes"></div>
       <p class="nota-paq">Precios en pesos mexicanos, por pieza. El logo de tu empresa puede ir en sticker, postal o tarjeta; te confirmamos su costo en la propuesta. ¿Quieres mezclar modelos o algo distinto? Escríbelo en las notas.</p>
@@ -141,34 +141,35 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <div>
-      <a href="index.html" class="logo"><svg viewBox="0 0 16 26" aria-hidden="true"><path class="llama" d="M8 1c3 4 5 6.5 5 9.5A5 5 0 0 1 3 10.5C3 7.5 5 5 8 1Z" fill="#6E2B1E"/><rect x="7.3" y="15" width="1.4" height="10" rx=".7" fill="currentColor"/></svg><span class="lockup" data-logo></span></a>
-      <p>Velas de cera de soya hechas a mano, una por una, con mucho cariño.</p>
+  <div class="wrap pie">
+    <div class="pie-izq">
+      <p class="pie-kicker">Síguenos y escríbenos</p>
+      <a class="pie-ig" id="ig-footer" href="#" target="_blank" rel="noopener">@ceraquesi_mx</a>
+      <nav class="pie-nav" aria-label="Más">
+        <div><a href="index.html#catalogo">Catálogo</a><a href="velas.html">Velas individuales</a><a href="talleres.html">Talleres</a></div>
+        <div><a href="empresas.html">Empresas y eventos</a><a href="index.html#preguntas">Preguntas</a><a href="contacto.html">Contacto</a></div>
+        <div><a href="#" data-red="tiktok" target="_blank" rel="noopener">TikTok</a><a href="#" data-red="correo">Correo</a></div>
+      </nav>
+      <p class="credito">Diseño y desarrollo web por <a href="https://trevs.ca" target="_blank" rel="noopener">Trevs.ca</a></p>
+      <p class="legal">© <span id="anio"></span> <span data-c="marca"></span>. Precios en pesos mexicanos, sujetos a confirmación.</p>
     </div>
-    <nav aria-label="Más">
-      <a href="index.html#catalogo">Catálogo</a>
-      <a href="velas.html">Velas individuales</a>
-      <a href="talleres.html">Talleres</a>
-      <a href="empresas.html">Empresas y eventos</a>
-      <a href="contacto.html">Contacto</a>
-      <a href="#" data-red="correo">Correo</a>
-      <a href="#" id="ig-footer" target="_blank" rel="noopener">Instagram</a>
-      <a href="#" data-red="tiktok" target="_blank" rel="noopener">TikTok</a>
-    </nav>
-    <p class="legal">© <span id="anio"></span> <span data-c="marca"></span>. Precios en pesos mexicanos, sujetos a confirmación.<span class="credito">Diseño y desarrollo web por <a href="https://trevs.ca" target="_blank" rel="noopener">Trevs.ca</a></span></p>
+    <a href="index.html" class="pie-logo" aria-label="Cera que sí, inicio"><img src="img/logo-pie.png" alt="Cera que sí" loading="lazy"></a>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="js/comun.js?v=20261130f"></script>
+<script src="js/comun.js?v=20261130i"></script>
 <script>
 /* Paquetes para empresas: cada uno con opciones y precio por pieza */
 const PAQUETES = [
   {id:"postal", nombre:"Postal con tu logo", foto:null, desc:"Una postal navideña con una vela de figura 2D y el logo de tu empresa. El detalle más fácil de repartir a todo el equipo.",
    opcion:"Figura", elige:"Elige la figura", valores:[["Pino",70,undefined,"postal-2d-pino"],["Galleta de jengibre",70,undefined,"postal-2d-jengibre"],["Reno",70,undefined,"postal-2d-reno"]]},
-  {id:"deseos", nombre:"Caja de deseos", foto:"img/deseos/5-multicolor.jpg", unidad:["caja","cajas"], desc:"Cinco velitas con palabras (Unión, Salud, Fe, Gratitud y Viajes) en caja de regalo. Para desearle lo mejor a tu equipo en el año que empieza.",
-   opcion:"Color", elige:"Elige el color", valores:[["Blanco",100,"img/deseos/5-blanco.jpg","caja-deseos-5-blanco"],["Rosa",115,undefined,"caja-deseos-5-rosa"],["Rojo",115,undefined,"caja-deseos-5-rojo"],["Verde",115,undefined,"caja-deseos-5-verde"],["Multicolor",140,undefined,"caja-deseos-5-multicolor"]]},
+  {id:"deseos", nombre:"Caja de deseos", foto:"img/deseos/5-multicolor.jpg", unidad:["caja","cajas"], desc:"Cinco velitas con palabras (Unión, Salud, Fe, Gratitud y Viajes) en caja navideña con listón y papel china. Para desearle lo mejor a tu equipo en el año que empieza.",
+   nota:"Foto de referencia: tus velitas serán del color que elijas.", colores:["Rosa","Rojo","Lila","Verde"],
+   opcion:"Color", elige:"Elige el color", valores:[["Blanco",100,"img/deseos/5-blanco.jpg","caja-deseos-5-blanco"],["Un color",115,undefined,"caja-deseos-5-{c}"],["Multicolor",140,undefined,"caja-deseos-5-multicolor"]]},
+  {id:"set-deseos", nombre:"Set de deseos", foto:"img/deseos/10-multicolor.jpg", unidad:["set","sets"], desc:"Diez velitas con palabras (dos de Unión, Salud, Fe, Gratitud y Viajes), sin caja: envueltas en papel china con cordón. Más sencillo para repartir a todo el equipo.",
+   nota:"Foto de referencia: tus velitas serán del color que elijas y se entregan envueltas en papel china.", colores:["Rosa","Rojo","Lila","Verde"],
+   opcion:"Color", elige:"Elige el color", valores:[["Blanco",50,"img/deseos/10-blanco.jpg","set-deseos-blanco"],["Un color",60,undefined,"set-deseos-{c}"],["Multicolor",65,undefined,"set-deseos-multicolor"]]},
   {id:"detallito", nombre:"Detallito navideño", foto:"img/detallito-copito.jpg", desc:"Una vela en cajita o bolsita de regalo con moño, lista para entregar.",
    opcion:"Modelo", elige:"Elige el modelo", valores:[["Copito",105,"img/detallito-copito.jpg","detallito-copito"],["Reno",105,"","detallito-reno"],["Borreguito",120,"img/detallito-borreguito.jpg","detallito-borreguito"]]},
   {id:"base", nombre:"Vela en base de pino", foto:"img/base-pino-reno.jpg", desc:"Una figura navideña sobre base de madera de pino. Un regalo más especial para clientes o directivos.",
@@ -176,11 +177,18 @@ const PAQUETES = [
 ];
 const ICONO_POSTAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M13 9h5M13 12h5M13 15h3"/><path d="M7.5 8l2.5 4h-1.5l2 3h-6l2-3H5z"/></svg>';
 const ICONO_TAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8" cy="8" r="1.4"/></svg>';
-const estado = Object.fromEntries(PAQUETES.map(p => [p.id, {v:0, n:20, logo:true}]));
+const PERSO = [["Sticker o etiqueta con logo","Sticker o etiqueta con tu logo"],["Tarjeta con mensaje","Tarjeta con mensaje"],["Empaque especial","Empaque especial para regalo"]];
+const estado = Object.fromEntries(PAQUETES.map(p => [p.id, {v:0, n:20, c:0, logo:true, perso:new Set(["Sticker o etiqueta con logo"])}]));
+/* Opción elegida, con el color cuando es "Un color" */
+function opcionElegida(p){
+  const e = estado[p.id], [nom, precio, , pid] = p.valores[e.v];
+  if (pid && pid.includes("{c}")) { const col = p.colores[e.c]; return {nom:`${nom} (${col})`, precio, pid:pid.replace("{c}", col.toLowerCase())}; }
+  return {nom, precio, pid};
+}
 const descuento = n => n >= 50 ? .20 : n >= 20 ? .15 : 0;
 const uni = (p, n) => (p.unidad || ["pieza","piezas"])[n === 1 ? 0 : 1];
 function calc(p){
-  const e = estado[p.id], [nom, precio] = p.valores[e.v], d = descuento(e.n);
+  const e = estado[p.id], {nom, precio} = opcionElegida(p), d = descuento(e.n);
   const unit = Math.round(precio * (1 - d)), total = unit * e.n;
   return {nom, precio, d, unit, total};
 }
@@ -207,15 +215,23 @@ function pintarPaquetes(){
       </div>
       <div class="paq-cuerpo">
         <h3>${p.nombre}</h3>
-        <p class="desc">${p.desc}</p>
+        <p class="desc">${p.desc}</p>${p.nota ? `<p class="paq-nota">${p.nota}</p>` : ""}
         <p class="paq-tit">${p.elige}</p>
         <div class="paq-ops${p.valores.length === 4 ? " n4" : ""}" role="group" aria-label="${p.opcion}">${p.valores.map(([n, pr], i) => `<button type="button" class="paq-op" data-pq="${p.id}" data-i="${i}" aria-pressed="${i === e.v}"><b>${n}</b><span>${mxn(pr)}</span></button>`).join("")}</div>
+        ${p.colores ? `<div class="paq-color" data-colbox="${p.id}" ${String(p.valores[e.v][3]).includes("{c}") ? "" : "hidden"}><label>¿Qué color? <select data-color="${p.id}">${p.colores.map((c, i) => `<option value="${i}" ${i === e.c ? "selected" : ""}>${c}</option>`).join("")}</select></label></div>` : ""}
         <p class="paq-tit">¿Cuántas ${uni(p, 2)} necesitas?</p>
         <div class="paq-cant">
           <span class="paq-paso"><button type="button" data-menos-pq="${p.id}" aria-label="Menos">−</button><input inputmode="numeric" value="${e.n}" data-n="${p.id}" aria-label="Cantidad de ${p.nombre}"><button type="button" data-mas-pq="${p.id}" aria-label="Más">+</button></span>
           <span class="paq-ins" data-ins="${p.id}">${insigniaHTML(p)}</span>
         </div>
-        <label class="paq-logo"><input type="checkbox" data-logo="${p.id}" ${e.logo ? "checked" : ""}><span>Con el logo de mi empresa</span></label>
+        <div class="paq-logo-box">
+          <label class="paq-logo"><input type="checkbox" data-logo="${p.id}" ${e.logo ? "checked" : ""}><span>Personalizar con el logo de mi empresa</span></label>
+          <div class="paq-perso" data-persobox="${p.id}" ${e.logo ? "" : "hidden"}>
+            <p>Elige cómo lo quieres (puedes marcar varias):</p>
+            <div class="paq-perso-ops">${PERSO.map(([v, t]) => `<label><input type="checkbox" data-perso="${p.id}" value="${v}" ${e.perso.has(v) ? "checked" : ""}><span>${t}</span></label>`).join("")}</div>
+            <small>La personalización tiene un costo extra. Te lo confirmamos antes de empezar.</small>
+          </div>
+        </div>
         <div class="paq-res" data-res="${p.id}">${resumenHTML(p)}</div>
         <button type="button" class="cta paq-cta" data-agregar="${p.id}">Agregar a mi pedido</button>
         <button type="button" class="paq-otra" data-pedir="${p.id}">¿Quieres cambiar algo? Pídelo como cotización</button>
@@ -231,16 +247,18 @@ function avisar(msg){
 function refrescar(id){ const p = porId(id); $(`[data-res="${id}"]`).innerHTML = resumenHTML(p); $(`[data-ins="${id}"]`).innerHTML = insigniaHTML(p); $(`[data-foto="${id}"]`).innerHTML = fotoHTML(p); const i = $(`[data-n="${id}"]`); if (i && document.activeElement !== i) i.value = estado[id].n; }
 $("#lista-paquetes").addEventListener("click", e => {
   const op = e.target.closest("[data-pq]");
-  if (op) { estado[op.dataset.pq].v = +op.dataset.i; op.parentElement.querySelectorAll("[data-pq]").forEach(b => b.setAttribute("aria-pressed", b === op)); refrescar(op.dataset.pq); return; }
+  if (op) { const id = op.dataset.pq, p = porId(id); estado[id].v = +op.dataset.i; op.parentElement.querySelectorAll("[data-pq]").forEach(b => b.setAttribute("aria-pressed", b === op));
+    const cb = $(`[data-colbox="${id}"]`); if (cb) cb.hidden = !String(p.valores[estado[id].v][3]).includes("{c}");
+    refrescar(id); return; }
   const mas = e.target.closest("[data-mas-pq]"), menos = e.target.closest("[data-menos-pq]");
   if (mas || menos) { const id = (mas || menos).dataset[mas ? "masPq" : "menosPq"]; estado[id].n = Math.max(1, Math.min(9999, estado[id].n + (mas ? 1 : -1))); refrescar(id); return; }
   const ag = e.target.closest("[data-agregar]");
   if (ag) {
-    const p = porId(ag.dataset.agregar), est = estado[p.id], [nom, , , pid] = p.valores[est.v];
+    const p = porId(ag.dataset.agregar), est = estado[p.id], {nom, pid} = opcionElegida(p);
     let carrito = {}; try { carrito = JSON.parse(localStorage.getItem("pedido") || "{}"); } catch(x) {}
     carrito[pid] = Math.min(9999, (carrito[pid] || 0) + est.n);
     let emp = {}; try { emp = JSON.parse(localStorage.getItem("pedidoEmpresa") || "{}") || {}; } catch(x) {}
-    emp.logo = emp.logo || est.logo;
+    if (est.logo) emp.perso = [...new Set([...(emp.perso || []), ...est.perso])];
     try { localStorage.setItem("pedido", JSON.stringify(carrito)); localStorage.setItem("pedidoEmpresa", JSON.stringify(emp)); } catch(x) {}
     const c = $("#contador"); if (c) c.textContent = Object.values(carrito).reduce((a, b) => a + b, 0);
     avisar(`${est.n} ${uni(p, est.n)} de ${p.nombre} (${nom}) en tu pedido`);
@@ -250,7 +268,7 @@ $("#lista-paquetes").addEventListener("click", e => {
   if (ped) {
     const p = porId(ped.dataset.pedir), c = calc(p), est = estado[p.id];
     f.idea.value = "Regalos de fin de año"; f.cantidad.value = est.n;
-    f.notas.value = `Paquete: ${p.nombre} · ${p.opcion}: ${c.nom}\nCantidad: ${est.n} ${uni(p, est.n)}\nPrecio por ${uni(p, 1)}: ${mxn(c.unit)}${c.d ? ` (${c.d*100}% de descuento)` : ""}\nTotal estimado: ${mxn(c.total)}\nLogo de la empresa: ${est.logo ? "Sí" : "No"}\n\nCambios o comentarios: `;
+    f.notas.value = `Paquete: ${p.nombre} · ${p.opcion}: ${c.nom}\nCantidad: ${est.n} ${uni(p, est.n)}\nPrecio por ${uni(p, 1)}: ${mxn(c.unit)}${c.d ? ` (${c.d*100}% de descuento)` : ""}\nTotal estimado: ${mxn(c.total)}\nPersonalización: ${est.logo && est.perso.size ? [...est.perso].join(", ") : "No"}\n\nCambios o comentarios: `;
     document.getElementById("cotizar").scrollIntoView({behavior: "smooth", block: "start"});
     setTimeout(() => f.nombre.focus({preventScroll: true}), 500);
   }
@@ -259,7 +277,12 @@ $("#lista-paquetes").addEventListener("input", e => {
   const id = e.target.dataset.n; if (!id) return;
   const n = parseInt(e.target.value.replace(/\D/g, ""), 10); estado[id].n = Math.max(1, Math.min(9999, n || 1)); refrescar(id);
 });
-$("#lista-paquetes").addEventListener("change", e => { const id = e.target.dataset.logo; if (id) estado[id].logo = e.target.checked; });
+$("#lista-paquetes").addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.logo) { const id = t.dataset.logo; estado[id].logo = t.checked; $(`[data-persobox="${id}"]`).hidden = !t.checked; }
+  if (t.dataset.perso) { const st = estado[t.dataset.perso].perso; t.checked ? st.add(t.value) : st.delete(t.value); }
+  if (t.dataset.color) { estado[t.dataset.color].c = +t.value; refrescar(t.dataset.color); }
+});
 function gracias(caja, folio, titulo, texto, resumen){
   caja.innerHTML = `<div class="gracias"><h3>${titulo}</h3><span class="folio">Folio ${folio}</span><p>${texto}</p>${botonesResumen(resumen, folio)}</div>`;
 }
