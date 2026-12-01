@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261130i">
+<link rel="stylesheet" href="css/estilos.css?v=20261130j">
 </head>
 <body>
 
@@ -158,7 +158,7 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="js/comun.js?v=20261130i"></script>
+<script src="js/comun.js?v=20261130j"></script>
 <script>
 /* Paquetes para empresas: cada uno con opciones y precio por pieza */
 const PAQUETES = [
@@ -228,7 +228,7 @@ function pintarPaquetes(){
           <label class="paq-logo"><input type="checkbox" data-logo="${p.id}" ${e.logo ? "checked" : ""}><span>Personalizar con el logo de mi empresa</span></label>
           <div class="paq-perso" data-persobox="${p.id}" ${e.logo ? "" : "hidden"}>
             <p>Elige cómo lo quieres (puedes marcar varias):</p>
-            <div class="paq-perso-ops">${PERSO.map(([v, t]) => `<label><input type="checkbox" data-perso="${p.id}" value="${v}" ${e.perso.has(v) ? "checked" : ""}><span>${t}</span></label>`).join("")}</div>
+            <div class="opciones paq-perso-ops">${PERSO.map(([v, t]) => `<label><input type="checkbox" data-perso="${p.id}" value="${v}" ${e.perso.has(v) ? "checked" : ""}><span>${t}</span></label>`).join("")}</div>
             <small>La personalización tiene un costo extra. Te lo confirmamos antes de empezar.</small>
           </div>
         </div>

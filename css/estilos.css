@@ -699,11 +699,7 @@ footer .legal{margin-top:10px;font:12px/1.6 var(--mono);color:#8F8578}
 .paq-logo-box .paq-logo{border-bottom:0}
 .paq-perso{padding:0 0 20px 38px}
 .paq-perso p{margin:0 0 10px;font-size:14px;color:var(--suave)}
-.paq-perso-ops{display:flex;flex-wrap:wrap;gap:8px}
-.paq-perso-ops label{cursor:pointer}
-.paq-perso-ops input{position:absolute;opacity:0;pointer-events:none}
-.paq-perso-ops span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid rgba(58,42,34,.28);font-size:14px;color:var(--nogal);transition:background .15s,color .15s}
-.paq-perso-ops input:checked+span{background:var(--nogal);color:var(--cera);border-color:var(--nogal)}
-.paq-perso-ops input:focus-visible+span{outline:2px solid var(--olivo);outline-offset:2px}
+.paq-perso-ops{max-width:420px;justify-items:stretch}
+.paq-perso-ops label{width:100%;box-sizing:border-box}
 .paq-perso small{display:block;margin-top:10px;font-size:12.5px;color:var(--suave)}
 @media (max-width:600px){.paq-nota{margin:-10px 0 18px}.paq-color{margin:-8px 0 18px}.paq-perso{padding-left:0}}
