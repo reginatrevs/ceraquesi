@@ -113,7 +113,6 @@
       <div>
         <h2>Corona de Adviento</h2>
         <p>Cuatro velas de cera de soya en forma de ángel, tres moradas y una rosa, sobre una corona de follaje color ciruela con piñas y esferas doradas. Para encender una cada domingo de Adviento, o como centro de mesa para la cena.</p>
-        <span class="precio" data-precio="corona"></span>
         <button class="cta agotado" type="button" disabled>Agotado</button>
       </div>
       <img class="img-corona" src="img/corona-destacada.png" alt="Corona de Adviento con cuatro velas de ángel, tres moradas y una rosa" loading="lazy">
@@ -309,7 +308,7 @@ function pintarGrid(){
       <h3>${p.nombre}</h3>
       <p class="desc">${p.desc}</p>
       <div class="pie">${p.agotado
-        ? `<span class="precio">${mxn(p.precio)}</span><button class="add agotado" type="button" disabled>Agotado</button>`
+        ? `<button class="add agotado" type="button" disabled>Agotado</button>`
         : p.pronto
         ? `<div class="pronto-box"><button class="add pronto" type="button" disabled>Pronto</button><span class="pronto-fecha">${p.pronto}</span></div>`
         : p.opciones
