@@ -127,3 +127,34 @@ function botonesResumen(resumen, folio) {
   const n = $("#contador");
   if (n) { try { const p = JSON.parse(localStorage.getItem("pedido") || "{}"); n.textContent = Object.values(p).reduce((a, b) => a + b, 0); } catch (e) {} }
 })();
+
+/* Móvil: al llegar al pie, el logo de la esquina baja y se acomoda en el logo del pie */
+(function () {
+  const navImg = document.querySelector("header .logo .logo-img"), pie = document.querySelector(".pie-logo img");
+  if (!navImg || !pie || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const movil = matchMedia("(max-width: 860px)");
+  const caja = document.createElement("div"); caja.id = "logo-baja"; caja.setAttribute("aria-hidden", "true");
+  caja.innerHTML = `<img src="${navImg.getAttribute("src")}" alt=""><img class="claro" src="${pie.getAttribute("src")}" alt="">`;
+  document.body.appendChild(caja);
+  const raiz = document.documentElement, suave = t => t * t * (3 - 2 * t);
+  let pend = false;
+  function pinta(){
+    pend = false;
+    if (!movil.matches) { raiz.classList.remove("pie-vuela", "pie-llego"); return; }
+    const a = navImg.getBoundingClientRect(), b = pie.getBoundingClientRect(), vh = innerHeight;
+    const resta = Math.max(0, document.documentElement.scrollHeight - innerHeight - scrollY);
+    const ini = vh, fin = Math.max(vh * .28, b.top - resta + 1); // termina al 28% de la pantalla, o al final de la página si no alcanza
+    const p = Math.min(1, Math.max(0, (ini - b.top) / (ini - fin)));
+    raiz.classList.toggle("pie-vuela", p > 0 && p < 1);
+    raiz.classList.toggle("pie-llego", p >= 1);
+    if (p <= 0 || p >= 1 || !a.width) return;
+    const e = suave(p), w = a.width + (b.width - a.width) * e;
+    caja.style.width = a.width + "px";
+    caja.style.transform = `translate(${a.left + (b.left - a.left) * e}px,${a.top + (b.top - a.top) * e}px) scale(${w / a.width})`;
+    const k = Math.min(1, Math.max(0, (e - .35) / .4));   // cambia de logo oscuro a claro al entrar al pie
+    caja.querySelector(".claro").style.opacity = k; caja.querySelector("img").style.opacity = 1 - k;
+  }
+  const pide = () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } };
+  addEventListener("scroll", pide, { passive: true }); addEventListener("resize", pide);
+  pide();
+})();
