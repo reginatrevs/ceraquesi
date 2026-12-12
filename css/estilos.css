@@ -707,3 +707,37 @@ footer .legal{margin-top:10px;font:12px/1.6 var(--mono);color:#8F8578}
 .pie-vuela #logo-baja{display:block}
 .pie-vuela header .logo .logo-img,.pie-llego header .logo .logo-img{visibility:hidden}
 .pie-vuela .pie-logo img{visibility:hidden}
+/* ===== Pie centrado ===== */
+footer .wrap.pie.pie-centro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.pie-centro .pie-logo{order:0;justify-self:auto;align-self:center;width:clamp(150px,18vw,220px);max-width:none;margin:0}
+.pie-centro .pie-nav{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 32px;margin-top:clamp(36px,5vw,52px)}
+.pie-centro .pie-ig{margin-top:clamp(28px,4vw,40px);font-size:clamp(34px,4.2vw,56px);width:auto}
+.pie-base{width:100%;margin-top:clamp(44px,6vw,72px);padding-top:24px;border-top:1px solid rgba(224,216,200,.18);display:flex;flex-direction:column;align-items:center;gap:6px}
+footer .pie-base .credito{margin:0;font-size:16px}
+footer .pie-base .legal{margin:0;max-width:none}
+@media (max-width:860px){
+  .pie-centro .pie-logo{width:170px}
+  .pie-centro .pie-nav{gap:10px 22px}
+  .pie-centro .pie-nav a{font-size:14.5px}
+}
+/* ===== Pie profesional ===== */
+footer{border-radius:0;margin-top:clamp(40px,6vw,80px);padding:clamp(56px,6vw,80px) 0 0}
+footer .wrap.pie.pie-pro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
+.pie-marca{display:flex;flex-direction:column;gap:18px}
+.pie-pro .pie-logo{width:150px;max-width:none;margin:0;justify-self:start;align-self:start}
+.pie-marca p{margin:0;max-width:30ch;font-size:15px;line-height:1.6;color:#B9AE9F}
+.pie-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.pie-cols div{display:flex;flex-direction:column;gap:10px}
+.pie-cols h4{margin:0 0 6px;font:12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#8F8578;font-weight:400}
+footer .pie-cols a{font:15px var(--sans);letter-spacing:0;text-transform:none;color:var(--lino);text-decoration:none;width:fit-content}
+footer .pie-cols a:hover{color:#E2C7BC;text-decoration:underline;text-underline-offset:3px}
+footer .wrap.pie-barra{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;margin-top:clamp(48px,6vw,72px);padding-top:22px;padding-bottom:28px;border-top:1px solid rgba(224,216,200,.16)}
+footer .pie-barra .legal,footer .pie-barra .credito{margin:0;max-width:none;width:auto}
+footer .pie-barra .credito{font-size:14px;color:#B9AE9F}
+footer .pie-barra .credito a{color:var(--lino)}
+@media (max-width:860px){
+  footer .wrap.pie.pie-pro{grid-template-columns:1fr;gap:40px}
+  .pie-pro .pie-logo{width:130px;order:0}
+  .pie-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+  footer .wrap.pie-barra{flex-direction:column;align-items:flex-start}
+}
